@@ -19,7 +19,10 @@
       "title": "WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation",
       "scholarId": "_vZWAnkAAAAJ:LkGwnXOMwfcC",
       "sourceUrl": "https://arxiv.org/abs/2607.23265",
-      "bibtex": "@misc{zeng2026wavezip,\n  title = {{WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation}},\n  author = {Yuhui Zeng and Wang Chen and Jinfa Huang and Tianyu Xie and Yongdong Luo and Jiayi Ji and Xiawu Zheng and Jiebo Luo},\n  year = {2026},\n  eprint = {2607.23265},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.23265}\n}"
+      "bibtex": "@inproceedings{zeng2027wavezip,\n  title = {{WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation}},\n  author = {Yuhui Zeng and Wang Chen and Jinfa Huang and Tianyu Xie and Yongdong Luo and Jiayi Ji and Xiawu Zheng and Jiebo Luo},\n  year = {2027},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  note = {Accepted for publication},\n  url = {https://arxiv.org/abs/2607.23265}\n}",
+      "venue": "AAAI 2027",
+      "year": "2027",
+      "status": "accepted"
     },
     {
       "id": "reid",
@@ -75,7 +78,10 @@
       "title": "SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models",
       "scholarId": "_vZWAnkAAAAJ:WF5omc3nYNoC",
       "sourceUrl": "https://arxiv.org/abs/2603.16859",
-      "bibtex": "@misc{xie2026socialomni,\n  title = {{SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models}},\n  author = {Tianyu Xie and Jinfa Huang and Yuexiao Ma and Rongfang Luo and Yan Yang and Qingchuan Ma and Wang Chen and Yuhui Zeng and Yixuan Zou and Zhiqiang Lu and Ruize Fang and Jiebo Luo and Rongrong Ji and Xiawu Zheng},\n  year = {2026},\n  eprint = {2603.16859},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.16859}\n}"
+      "bibtex": "@inproceedings{xie2027socialomni,\n  title = {{SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models}},\n  author = {Tianyu Xie and Jinfa Huang and Yuexiao Ma and Rongfang Luo and Yan Yang and Qingchuan Ma and Wang Chen and Yuhui Zeng and Yixuan Zou and Zhiqiang Lu and Ruize Fang and Jiebo Luo and Rongrong Ji and Xiawu Zheng},\n  year = {2027},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  note = {Accepted for publication},\n  url = {https://arxiv.org/abs/2603.16859}\n}",
+      "venue": "AAAI 2027",
+      "year": "2027",
+      "status": "accepted"
     },
     {
       "id": "wfs-sb",

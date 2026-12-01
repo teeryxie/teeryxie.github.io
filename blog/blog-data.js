@@ -326,7 +326,7 @@ window.BLOG_POSTS = [
     date: "2026",
     category: "Benchmark",
     section: "Publications",
-    status: "arXiv · First Author",
+    status: "AAAI 2027 · First Author",
     summary: "Evaluating social perception, intervention decisions, and response generation from synchronized audio-visual evidence.",
   },
   {
