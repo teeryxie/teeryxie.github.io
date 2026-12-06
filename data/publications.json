@@ -170,6 +170,17 @@
       "authors": "Weizhong Huang, Huaijia Kou, Tianyu Xie, Xiawu Zheng, Liujuan Cao",
       "year": "2026",
       "venue": "arXiv preprint arXiv:2611.11452"
+    },
+    {
+      "id": "scholar-3fE2CSJIrl8C",
+      "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+      "scholarId": "_vZWAnkAAAAJ:3fE2CSJIrl8C",
+      "sourceUrl": "https://arxiv.org/abs/2611.31201",
+      "bibtex": "@misc{scholar-3fE2CSJIrl8C,\n  title = {Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness},\n  author = {Xiao-Ming Wu and Kang Liao and Yuexiao Ma and Taolin Zhang and Mingqian Zhou and Nuo Chen and Ziming Li and Yihang Luo and Rui Li and Zhonghua Wu and Tianyu Xie and Xiawu Zheng and Zhongang Cai and Zhi Hou and Chen Change Loy},\n  year = {2026},\n  url = {https://arxiv.org/abs/2611.31201},\n  howpublished = {arXiv preprint arXiv:2611.31201}\n}",
+      "imported": true,
+      "authors": "Xiao-Ming Wu, Kang Liao, Yuexiao Ma, Taolin Zhang, Mingqian Zhou, Nuo Chen, Ziming Li, Yihang Luo, Rui Li, Zhonghua Wu, Tianyu Xie, Xiawu Zheng, Zhongang Cai, Zhi Hou, Chen Change Loy",
+      "year": "2026",
+      "venue": "arXiv preprint arXiv:2611.31201"
     }
   ]
 }
