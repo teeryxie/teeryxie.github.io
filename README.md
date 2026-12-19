@@ -37,7 +37,9 @@ To curate an imported paper, retain its `id` and `scholarId`, remove its `import
 flag, and move its article outside the `scholar-imports` markers. Citation counts
 will keep updating without replacing the curated layout, images, or links.
 Existing records match by Scholar ID, then unique normalized title, so newly
-indexed manuscripts are linked rather than duplicated. A profile reaching the
+indexed manuscripts are linked rather than duplicated. Former titles can be retained
+in a paper's `previousTitles` list when a conference version is renamed; matching
+accepts the current and explicitly recorded former titles. A profile reaching the
 100-record page limit fails explicitly rather than silently importing a partial list.
 The Pages workflow refreshes it weekly on **Monday at 00:20 Asia/Shanghai**
 (Sunday 16:20 UTC). Scheduled runs skip fetching when a successful

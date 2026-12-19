@@ -99,10 +99,16 @@
     },
     {
       "id": "crystal",
-      "title": "CrystaL: Spontaneous Emergence of Visual Latents in MLLMs",
+      "title": "CrystaL: Seeing Less to Learn Better Visual Latents",
       "scholarId": "_vZWAnkAAAAJ:ufrVoPGSRksC",
       "sourceUrl": "https://arxiv.org/abs/2602.20980",
-      "bibtex": "@misc{zhang2026crystal,\n  title = {{CrystaL: Spontaneous Emergence of Visual Latents in MLLMs}},\n  author = {Yang Zhang and Danyang Li and Yuxuan Li and Xin Zhang and Tianyu Xie and Mingming Cheng and Xiang Li},\n  year = {2026},\n  eprint = {2602.20980},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2602.20980}\n}"
+      "bibtex": "@inproceedings{zhang2027crystal,\n  title = {{CrystaL: Seeing Less to Learn Better Visual Latents}},\n  author = {Yang Zhang and Danyang Li and Yuxuan Li and Xin Zhang and Tianyu Xie and Ming-Ming Cheng and Xiang Li},\n  year = {2027},\n  booktitle = {International Conference on Learning Representations},\n  url = {https://arxiv.org/abs/2602.20980}\n}",
+      "previousTitles": [
+        "CrystaL: Spontaneous Emergence of Visual Latents in MLLMs"
+      ],
+      "venue": "ICLR 2027",
+      "year": "2027",
+      "status": "accepted"
     },
     {
       "id": "hemp-duck",

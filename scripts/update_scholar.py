@@ -62,6 +62,10 @@ def normalized_title(title):
     return "".join(c for c in unicodedata.normalize("NFKC", title).casefold() if c.isalnum())
 
 
+def paper_titles(paper):
+    return {normalized_title(title) for title in [paper["title"], *paper.get("previousTitles", [])]}
+
+
 def parse_profile(html):
     parser = ScholarParser()
     parser.feed(html)
@@ -95,7 +99,8 @@ def matched_counts(papers, records):
     used = set()
     for paper in papers:
         identifier = paper.get("scholarId")
-        candidates = [r for r in records.values() if normalized_title(r["title"]) == normalized_title(paper["title"])]
+        titles = paper_titles(paper)
+        candidates = [r for r in records.values() if normalized_title(r["title"]) in titles]
         record = records.get(identifier)
         if record is None and len(candidates) == 1:
             record = candidates[0]
@@ -103,7 +108,7 @@ def matched_counts(papers, records):
             if identifier:
                 raise ValueError(f"Tracked paper missing: {paper['id']}; old cache retained.")
             continue
-        if record["id"] in used or normalized_title(record["title"]) != normalized_title(paper["title"]):
+        if record["id"] in used or normalized_title(record["title"]) not in titles:
             raise ValueError(f"Ambiguous or conflicting Scholar match: {paper['id']}")
         used.add(record["id"])
         counts[paper["id"]] = {"count": record["count"], "url": citation_url(record)}
@@ -244,7 +249,7 @@ def update_cache(html, metadata_path, cache_path, archive_path=None, fetch_detai
         if paper["id"] not in counts:
             continue
         record = records.get(paper.get("scholarId")) or next(
-            r for r in records.values() if normalized_title(r["title"]) == normalized_title(paper["title"]))
+            r for r in records.values() if normalized_title(r["title"]) in paper_titles(paper))
         paper["scholarId"] = record["id"]
         used.add(record["id"])
     new_records = [record for identifier, record in records.items() if identifier not in used]
