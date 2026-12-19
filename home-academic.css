@@ -22,9 +22,9 @@
 .home-section ul { padding-left: 28px; margin: 0; }
 .home-section li { margin: 5px 0; }
 .home-section .home-news { list-style: none; padding-left: 0; }
-.home-news li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; margin: 8px 0; }
+.home-news li { display: grid; grid-template-columns: 20px 7ch minmax(0, 1fr); gap: 10px; align-items: baseline; margin: 8px 0; }
 .news-icon { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 17px; line-height: 24px; text-align: center; }
-.home-news time { font-style: italic; font-weight: 600; }
+.home-news time { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--home-muted); }
 .section-note { font-size: 14px; margin-bottom: 26px; color: var(--home-muted); }
 .home-publications { display: grid; gap: 30px; }
 .home-publication { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); gap: 28px; align-items: start; padding: 6px 0; }
@@ -41,6 +41,7 @@
 .footer a { white-space: nowrap; }
 
 @media (max-width: 540px) {
+  .home-news li { gap: 7px; }
   .home-section h2 { font-size: 22px; }
   .home-publication { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .publication-image { max-width: 360px; }

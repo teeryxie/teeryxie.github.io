@@ -20,6 +20,12 @@ wait for a second content download. Keep the generated article pages in Git.
 
 ## Paper citations
 
+Homepage News uses one item per paper, keeping only its latest milestone. Order
+items newest first, with an aligned `YYYY.MM` date and one short English sentence.
+Use 🎉 for acceptance, 📄 for preprints, 🚀 for model releases, 📝 for reviewing,
+and 🎓 for education. Keep detailed contributions and methods in the relevant
+publication or project entry.
+
 `data/publications.json` contains stable paper IDs, verified BibTeX, and Google
 Scholar article IDs. Match new HTML buttons (`data-cite`) and count links
 (`data-citation-count`) to those IDs on the homepage and publication archive.
