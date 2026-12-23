@@ -38,12 +38,12 @@ function articleHeader(post, title) {
   return `<header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← ${chinese ? '研究笔记' : 'Research notes'}</a></nav><h1 class="page-title" data-post-title>${renderer.escapeHtml(title)}</h1><p class="lead" data-post-meta>${renderer.escapeHtml(post.date)} · ${renderer.escapeHtml(category)}</p></header>`;
 }
 
-function desktopContents(headings) {
-  return `<nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links">${renderer.tocLinks(headings)}</div></nav>`;
+function desktopContents(headings, label) {
+  return `<nav class="article-toc" aria-label="${label}"><strong>${label}</strong><div class="toc-links">${renderer.tocLinks(headings)}</div></nav>`;
 }
 
-function mobileContents(headings) {
-  return `<details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录">${renderer.tocLinks(headings)}</nav></details>`;
+function mobileContents(headings, label) {
+  return `<details class="mobile-toc"><summary>${label}</summary><nav aria-label="${label}">${renderer.tocLinks(headings)}</nav></details>`;
 }
 
 function buildArticle(post) {
@@ -51,10 +51,12 @@ function buildArticle(post) {
   const article = renderer.renderMarkdown(markdown);
   if (article.title !== post.displayTitle) throw new Error(`Title mismatch: ${post.slug}`);
   const htmlPath = path.join(root, 'blog', post.slug, 'index.html');
+  const contentsLabel = renderer.hasChinese(article.title) ? '本文目录' : 'On this page';
   let page = fs.readFileSync(htmlPath, 'utf8');
-  page = page.replace(/<article class="content">[\s\S]*?<\/article>/, `<article class="content">${articleHeader(post, article.title)}${mobileContents(article.headings)}<div class="markdown-body" data-markdown-article data-rendered="true">${reserveImageSpace(article.html)}</div><script type="application/json" data-article-headings>${JSON.stringify(article.headings).replaceAll('<', '\\u003c')}</script></article>`);
+  page = page.replace(/src="\/blog\/markdown\.js\?v=[^"]+"/, 'src="/blog/markdown.js?v=20261223-layout"');
+  page = page.replace(/<article class="content">[\s\S]*?<\/article>/, `<article class="content">${articleHeader(post, article.title)}${mobileContents(article.headings, contentsLabel)}<div class="markdown-body" data-markdown-article data-rendered="true">${reserveImageSpace(article.html)}</div><script type="application/json" data-article-headings>${JSON.stringify(article.headings).replaceAll('<', '\\u003c')}</script></article>`);
   page = page.replace(/<nav class="article-toc"[\s\S]*?<\/nav>/, '');
-  page = page.replace('</section></aside>', `</section>${desktopContents(article.headings)}</aside>`);
+  page = page.replace('</section></aside>', `</section>${desktopContents(article.headings, contentsLabel)}</aside>`);
   page = page.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${renderer.escapeHtml(post.summary)}">`);
   fs.writeFileSync(htmlPath, page);
 }

@@ -1,16 +1,27 @@
-/* Hallmark · design-system: design.md · theme: studied-DNA
- * pre-emit critique: P5 H5 E4 S5 R5 V4. Two editorial service rows, not display ads. */
-.resource-entry { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; padding: 26px 0 30px; border-bottom: 1px solid var(--color-rule); }
-.resource-entry:first-of-type { padding-top: 4px; }
-.resource-heading h2 { font-size: 23px; margin: 4px 0 7px; }
-.resource-kicker, .resource-name { color: var(--color-muted); font-size: 13px; margin: 0; }
-.resource-intro { font-size: 18px; font-weight: 600; line-height: 1.5; }
-.resource-details { margin: 18px 0; }
+.resource-entry {
+  display: grid;
+  grid-template-columns: minmax(160px, 22%) minmax(0, 1fr);
+  gap: 30px;
+  padding: 29px 0;
+  border-top: 1px solid var(--line);
+}
+.resource-heading h2 { font-size: 22px; margin: 4px 0; letter-spacing: -.015em; }
+.resource-kicker, .resource-name { color: var(--color-muted); font-size: 14px; margin: 0; }
+.resource-kicker { color: var(--highlight); font-weight: 600; font-size: 13px; letter-spacing: .03em; }
+.resource-intro { color: var(--heading); font-size: 18px; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+.resource-details { margin: 15px 0; }
 .resource-details > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; margin: 10px 0; }
-.resource-details dt { font-size: 14px; font-weight: 600; }
-.resource-details dd { margin: 0; }
-.resource-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; font-size: 14px; font-weight: 600; }
+.resource-details dt { font-weight: 600; }
+.resource-details dd { margin: 0; text-wrap: pretty; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: 14px; font-weight: 600; }
+.resource-links a { white-space: nowrap; }
+@media (max-width: 980px) {
+  .resource-details > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
 @media (max-width: 700px) {
-  .resource-entry { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .resource-details > div { grid-template-columns: minmax(0, 1fr); gap: 3px; margin: 14px 0; }
+  .resource-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 21px 0; }
+  .resource-heading h2, .resource-name { display: inline; }
+  .resource-name { margin-left: 8px; }
+  .resource-kicker { margin-bottom: 4px; }
+  .resource-intro { font-size: 16px; font-weight: 400; }
 }

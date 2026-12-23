@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MoE 训练中的计算利用率与混合并行 | Tianyu Xie</title><meta name="description" content="MoE 的计算利用率需要结合并行进程组来计算；不同并行策略的通信与同步开销，也决定了性能瓶颈。">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
   <script src="/blog/blog-data.js?v=20261103-remove-note" defer></script>
-  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261012-stable" defer></script>
+  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261223-layout" defer></script>
 </head>
 <body class="blog-post" data-post-slug="mfu-moe-4d-5d-parallelism">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a aria-current="page" href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -16,7 +16,7 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section><nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#mfu-到底衡量什么" data-toc-id="mfu-到底衡量什么">MFU 到底衡量什么</a>
 <a class="toc-link toc-level-2" href="#mfu-与-hfu-的区别" data-toc-id="mfu-与-hfu-的区别">MFU 与 HFU 的区别</a>
@@ -42,7 +42,7 @@
 <a class="toc-link toc-level-2" href="#mfu-低时怎样定位" data-toc-id="mfu-低时怎样定位">MFU 低时怎样定位</a>
 <a class="toc-link toc-level-2" href="#一份可审计的实验记录应该包含什么" data-toc-id="一份可审计的实验记录应该包含什么">一份可审计的实验记录应该包含什么</a>
 <a class="toc-link toc-level-2" href="#总结" data-toc-id="总结">总结</a>
-<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>MoE 训练中的计算利用率与混合并行</h1><p class="lead" data-post-meta>2026-08 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录"><a class="toc-link toc-level-2" href="#mfu-到底衡量什么" data-toc-id="mfu-到底衡量什么">MFU 到底衡量什么</a>
+<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>MoE 训练中的计算利用率与混合并行</h1><p class="lead" data-post-meta>2026-08 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录"><a class="toc-link toc-level-2" href="#mfu-到底衡量什么" data-toc-id="mfu-到底衡量什么">MFU 到底衡量什么</a>
 <a class="toc-link toc-level-2" href="#mfu-与-hfu-的区别" data-toc-id="mfu-与-hfu-的区别">MFU 与 HFU 的区别</a>
 <a class="toc-link toc-level-2" href="#稠密-transformer-的-flops-近似" data-toc-id="稠密-transformer-的-flops-近似">稠密 Transformer 的 FLOPs 近似</a>
 <a class="toc-link toc-level-2" href="#moe-的-mfu-不能使用总参数量" data-toc-id="moe-的-mfu-不能使用总参数量">MoE 的 MFU 不能使用总参数量</a>

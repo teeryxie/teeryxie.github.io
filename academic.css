@@ -1,5 +1,9 @@
 /* Shared academic typography and navigation. All page families consume these tokens. */
 :root {
+  --heading: #192d46;
+  --line: #dce3ec;
+  --highlight: #275da8;
+  --paper-shadow: 0 3px 9px rgb(24 47 83 / 10%);
   --color-paper: #fff;
   --color-ink: #494e52;
   --color-muted: #68727b;
@@ -70,3 +74,37 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); font-style: normal; line
 [data-citations-updated] { color: var(--color-muted); font-size: 13px; }
 
 [data-citation-count][hidden] { display: none; }
+
+/* Shared content styles for the homepage and publication, project and note pages. */
+:where(body:not(.cv-page)) :is(.home-content, .content) :is(h1, h2, h3, strong, dt) { color: var(--heading); }
+:where(body:not(.cv-page)) :is(.home-content, .content) a { text-decoration-color: var(--line); }
+:where(body:not(.cv-page)) :is(.home-content, .content) a:is(:hover, :focus-visible) { color: var(--color-venue); text-decoration: underline; }
+:where(body:not(.cv-page)) .content, .home-content { max-width: 970px; }
+.home-intro h2, .page-title { margin: 0 0 10px; font-size: 32px; font-weight: 600; letter-spacing: -.025em; line-height: 1.3; text-wrap: pretty; }
+.home-section h2, .projects-page .section-head h2, .coauthor-institutions h2 { display: flex; flex: 1; align-items: center; gap: 18px; margin: 0; font-size: 22px; letter-spacing: -.025em; }
+.home-section h2::after, .projects-page .section-head h2::after, .coauthor-institutions h2::after { content: ''; height: 1px; background: var(--line); flex: 1; }
+.home-section h2 { margin-bottom: 18px; }
+:is(.home-links, .actions) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 17px; font-size: 14px; font-weight: 600; }
+:is(.home-links, .actions) a { white-space: nowrap; }
+[data-cite] { text-decoration-color: var(--line); }
+.publication-copy h3, .paper h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; letter-spacing: -.012em; text-wrap: pretty; }
+:is(.publication-copy,.paper) h3 > a:first-child, .project-copy h2 a { color: inherit; text-decoration: none; }
+:where(.home-page,.publications-page) .citation-count { font-size: 12px; text-decoration: none; margin-left: 4px; }
+@media (max-width: 650px) {
+  .home-intro h2, .page-title { font-size: 27px; }
+  .home-section h2, .projects-page .section-head h2 { font-size: 20px; gap: 10px; }
+  .home-section h2 { margin-bottom: 12px; }
+  .publication-copy h3, .paper h3 { font-size: 17px; }
+  .home-links, .actions { gap: 6px 14px; }
+}
+
+.image-lightbox { width: max-content; max-width: 96vw; max-height: 94vh; margin: auto; padding: 0; border: 1px solid var(--color-rule); background: var(--color-paper); }
+.image-lightbox::backdrop { background: var(--color-backdrop); }
+.lightbox-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; padding: 8px 12px; border-bottom: 1px solid var(--color-rule); }
+.lightbox-toolbar > span { min-width: 0; color: var(--color-muted); font-size: 13px; }
+.lightbox-toolbar button { flex: 0 0 32px; height: 32px; border: 1px solid var(--color-rule); background: var(--color-paper); color: var(--color-ink); cursor: pointer; font-size: 23px; }
+.lightbox-stage { max-height: calc(94vh - 70px); overflow: auto; padding: 12px; background: var(--color-soft); }
+.lightbox-stage img { display: block; max-width: calc(96vw - 28px); max-height: calc(94vh - 94px); width: auto; height: auto; margin: auto; background: var(--color-paper); }
+.lightbox-stage img.complex-svg { max-width: none; max-height: none; width: max(900px, 88vw); }
+.lightbox-stage img.document-preview { max-height: none; width: min(900px, 88vw); }
+.dialog-open { overflow: hidden; }

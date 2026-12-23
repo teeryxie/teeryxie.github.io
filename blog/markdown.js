@@ -362,10 +362,12 @@ function buildArticleToc(headings) {
   if (!sidebar || !breadcrumb || !headings.length) return;
 
   const links = tocLinks(headings);
+  const english = document.documentElement.lang === "en";
+  const label = english ? "On this page" : "本文目录";
   if (!sidebar.querySelector('.article-toc')) sidebar.insertAdjacentHTML('beforeend', `
-    <nav class="article-toc" aria-label="本文目录">
-      <a class="toc-back" href="/blog/">← 研究笔记</a>
-      <strong>本文目录</strong>
+    <nav class="article-toc" aria-label="${label}">
+      <a class="toc-back" href="/blog/">← ${english ? "Research notes" : "研究笔记"}</a>
+      <strong>${label}</strong>
       <div class="toc-links">${links}</div>
     </nav>
   `);
@@ -374,7 +376,7 @@ function buildArticleToc(headings) {
   if (!mobileToc) {
     mobileToc = document.createElement("details");
     mobileToc.className = "mobile-toc";
-    mobileToc.innerHTML = `<summary>本文目录</summary><nav aria-label="移动端本文目录">${links}</nav>`;
+    mobileToc.innerHTML = `<summary>${label}</summary><nav aria-label="${label}">${links}</nav>`;
     document.querySelector('.article-hero').insertAdjacentElement("afterend", mobileToc);
   }
 
@@ -421,8 +423,8 @@ function buildReadingControls(article) {
   const backToTop = document.createElement("button");
   backToTop.className = "back-to-top";
   backToTop.type = "button";
-  backToTop.setAttribute("aria-label", "返回顶部");
-  backToTop.title = "返回顶部";
+  backToTop.title = document.documentElement.lang === "en" ? "Back to top" : "返回顶部";
+  backToTop.setAttribute("aria-label", backToTop.title);
   backToTop.innerHTML = '<span aria-hidden="true"></span>';
   document.body.appendChild(backToTop);
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
@@ -495,6 +497,7 @@ function bindCodeCopy(article) {
 }
 
 function buildArticleFooter(post) {
+  const chinese = hasChinese(post.displayTitle || post.title);
   const index = window.BLOG_POSTS.findIndex((item) => item.slug === post.slug);
   const previous = index > 0 ? window.BLOG_POSTS[index - 1] : null;
   const next = index < window.BLOG_POSTS.length - 1 ? window.BLOG_POSTS[index + 1] : null;
@@ -504,11 +507,11 @@ function buildArticleFooter(post) {
   const footer = document.createElement("footer");
   footer.className = "article-footer-nav";
   footer.innerHTML = `
-    <nav class="article-sequence" aria-label="上一篇和下一篇">
-      ${link(previous, "上一篇")}
-      ${link(next, "下一篇")}
+    <nav class="article-sequence" aria-label="${chinese ? '上一篇和下一篇' : 'Article navigation'}">
+      ${link(previous, chinese ? "上一篇" : "Previous")}
+      ${link(next, chinese ? "下一篇" : "Next")}
     </nav>
-    ${related.length ? `<section class="related-posts"><h2>相关文章</h2><div>${related.map((item) => link(item, item.category)).join("")}</div></section>` : ""}
+    ${related.length ? `<section class="related-posts"><h2>${chinese ? "相关文章" : "Related notes"}</h2><div>${related.map((item) => link(item, item.category)).join("")}</div></section>` : ""}
   `;
   document.querySelector(".blog-post .content")?.appendChild(footer);
 }

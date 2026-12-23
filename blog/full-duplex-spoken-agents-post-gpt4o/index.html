@@ -6,9 +6,9 @@
   <title>GPT-4o 之后的全双工语音 Agent：时机、状态与策略 | Tianyu Xie</title>
   <meta name="description" content="GPT-4o 之后，全双工语音研究如何从双流架构走向话轮时机、隐空间推理、强化学习与行为评测。">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
   <script src="/blog/blog-data.js?v=20261103-remove-note" defer></script>
-  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261012-stable" defer></script>
+  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261223-layout" defer></script>
 </head>
 <body class="blog-post" data-post-slug="full-duplex-spoken-agents-post-gpt4o">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a aria-current="page" href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -17,7 +17,7 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section><nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#section-1-什么才算-full-duplex" data-toc-id="section-1-什么才算-full-duplex">1. 什么才算 full-duplex</a>
 <a class="toc-link toc-level-2" href="#section-2-延迟不再只有一个数字-stop-latency-与-response-latency-必须分开" data-toc-id="section-2-延迟不再只有一个数字-stop-latency-与-response-latency-必须分开">2. 延迟不再只有一个数字：stop latency 与 response latency 必须分开</a>
@@ -38,7 +38,7 @@
 <a class="toc-link toc-level-2" href="#section-9-对-gpt-4o-之后工作的一张技术地图" data-toc-id="section-9-对-gpt-4o-之后工作的一张技术地图">9. 对 GPT-4o 之后工作的一张技术地图</a>
 <a class="toc-link toc-level-2" href="#section-10-仍未解决的关键问题" data-toc-id="section-10-仍未解决的关键问题">10. 仍未解决的关键问题</a>
 <a class="toc-link toc-level-2" href="#section-11-对后续交互研究的启发" data-toc-id="section-11-对后续交互研究的启发">11. 对后续交互研究的启发</a>
-<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>GPT-4o 之后的全双工语音 Agent：时机、状态与策略</h1><p class="lead" data-post-meta>2026-07 · 综述</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录"><a class="toc-link toc-level-2" href="#section-1-什么才算-full-duplex" data-toc-id="section-1-什么才算-full-duplex">1. 什么才算 full-duplex</a>
+<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>GPT-4o 之后的全双工语音 Agent：时机、状态与策略</h1><p class="lead" data-post-meta>2026-07 · 综述</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录"><a class="toc-link toc-level-2" href="#section-1-什么才算-full-duplex" data-toc-id="section-1-什么才算-full-duplex">1. 什么才算 full-duplex</a>
 <a class="toc-link toc-level-2" href="#section-2-延迟不再只有一个数字-stop-latency-与-response-latency-必须分开" data-toc-id="section-2-延迟不再只有一个数字-stop-latency-与-response-latency-必须分开">2. 延迟不再只有一个数字：stop latency 与 response latency 必须分开</a>
 <a class="toc-link toc-level-2" href="#section-3-2024-从-gpt-4o-的目标-到三类开源架构" data-toc-id="section-3-2024-从-gpt-4o-的目标-到三类开源架构">3. 2024：从 GPT-4o 的目标，到三类开源架构</a>
 <a class="toc-link toc-level-3" href="#section-3-1-moshi-并行双流与-始终监听-始终生成" data-toc-id="section-3-1-moshi-并行双流与-始终监听-始终生成">3.1 Moshi：并行双流与“始终监听、始终生成”</a>

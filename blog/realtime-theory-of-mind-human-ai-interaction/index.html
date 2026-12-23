@@ -6,9 +6,9 @@
   <title>实时人机交互中的心智理论：状态推断与评测 | Tianyu Xie</title>
   <meta name="description" content="离线心智理论分数能说明什么？从信念追踪和多模态社会推理出发，检查实时交互还需要哪些评测。">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
   <script src="/blog/blog-data.js?v=20261103-remove-note" defer></script>
-  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261012-stable" defer></script>
+  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261223-layout" defer></script>
 </head>
 <body class="blog-post" data-post-slug="realtime-theory-of-mind-human-ai-interaction">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a aria-current="page" href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -17,7 +17,7 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section><nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#section-1-先把概念讲清-tom-不是情绪识别-也不是提示词技巧" data-toc-id="section-1-先把概念讲清-tom-不是情绪识别-也不是提示词技巧">1. 先把概念讲清：ToM 不是情绪识别，也不是提示词技巧</a>
 <a class="toc-link toc-level-2" href="#section-2-为什么实时互动使-tom-变得更难" data-toc-id="section-2-为什么实时互动使-tom-变得更难">2. 为什么实时互动使 ToM 变得更难</a>
@@ -44,7 +44,7 @@
 <a class="toc-link toc-level-2" href="#section-9-一个更完整的实时-tom-benchmark-应怎样设计" data-toc-id="section-9-一个更完整的实时-tom-benchmark-应怎样设计">9. 一个更完整的实时 ToM benchmark 应怎样设计</a>
 <a class="toc-link toc-level-2" href="#section-10-研究方向-从-会答-tom-题-到-可靠地与人共同行动" data-toc-id="section-10-研究方向-从-会答-tom-题-到-可靠地与人共同行动">10. 研究方向：从“会答 ToM 题”到“可靠地与人共同行动”</a>
 <a class="toc-link toc-level-2" href="#section-11-总结" data-toc-id="section-11-总结">11. 总结</a>
-<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>实时人机交互中的心智理论：状态推断与评测</h1><p class="lead" data-post-meta>2026-07 · 综述</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录"><a class="toc-link toc-level-2" href="#section-1-先把概念讲清-tom-不是情绪识别-也不是提示词技巧" data-toc-id="section-1-先把概念讲清-tom-不是情绪识别-也不是提示词技巧">1. 先把概念讲清：ToM 不是情绪识别，也不是提示词技巧</a>
+<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>实时人机交互中的心智理论：状态推断与评测</h1><p class="lead" data-post-meta>2026-07 · 综述</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录"><a class="toc-link toc-level-2" href="#section-1-先把概念讲清-tom-不是情绪识别-也不是提示词技巧" data-toc-id="section-1-先把概念讲清-tom-不是情绪识别-也不是提示词技巧">1. 先把概念讲清：ToM 不是情绪识别，也不是提示词技巧</a>
 <a class="toc-link toc-level-2" href="#section-2-为什么实时互动使-tom-变得更难" data-toc-id="section-2-为什么实时互动使-tom-变得更难">2. 为什么实时互动使 ToM 变得更难</a>
 <a class="toc-link toc-level-2" href="#section-3-从语言题到多模态交互-研究脉络" data-toc-id="section-3-从语言题到多模态交互-研究脉络">3. 从语言题到多模态交互：研究脉络</a>
 <a class="toc-link toc-level-3" href="#section-3-1-早期文本-tom-证明语言模型会做什么-也暴露它不会做什么" data-toc-id="section-3-1-早期文本-tom-证明语言模型会做什么-也暴露它不会做什么">3.1 早期文本 ToM：证明语言模型会做什么，也暴露它不会做什么</a>

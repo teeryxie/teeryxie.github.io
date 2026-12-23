@@ -4,6 +4,16 @@
   const filters = new Set(["all", "first-author", "ccf-a", "preprints", "earlier-work"]);
 
   function initPublications() {
+    const toggle = document.querySelector('[aria-controls="institutions"]');
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        toggle.textContent = expanded ? "Show all" : "Show less";
+      });
+    }
+
     const toolbar = document.querySelector("[data-publication-filters]");
     const papers = [...document.querySelectorAll("[data-paper-filters]")];
     const resultCount = document.querySelector("[data-publication-count]");

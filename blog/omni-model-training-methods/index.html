@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Omni 模型训练方法：模态对齐与后训练 | Tianyu Xie</title><meta name="description" content="模态编码、对齐预训练、监督微调、流式生成与强化学习后训练，各自处理不同的训练问题。">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
   <script src="/blog/blog-data.js?v=20261103-remove-note" defer></script>
-  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261012-stable" defer></script>
+  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261223-layout" defer></script>
 </head>
 <body class="blog-post" data-post-slug="omni-model-training-methods">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a aria-current="page" href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -16,7 +16,7 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section><nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#第一层-模态表示和-tokenization" data-toc-id="第一层-模态表示和-tokenization">第一层：模态表示和 tokenization</a>
 <a class="toc-link toc-level-2" href="#第二层-模态对齐预训练" data-toc-id="第二层-模态对齐预训练">第二层：模态对齐预训练</a>
@@ -29,7 +29,7 @@
 <a class="toc-link toc-level-2" href="#当前方法的主要问题" data-toc-id="当前方法的主要问题">当前方法的主要问题</a>
 <a class="toc-link toc-level-2" href="#未来研究方向" data-toc-id="未来研究方向">未来研究方向</a>
 <a class="toc-link toc-level-2" href="#我的理解" data-toc-id="我的理解">我的理解</a>
-<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>Omni 模型训练方法：模态对齐与后训练</h1><p class="lead" data-post-meta>2026-07 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录"><a class="toc-link toc-level-2" href="#第一层-模态表示和-tokenization" data-toc-id="第一层-模态表示和-tokenization">第一层：模态表示和 tokenization</a>
+<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>Omni 模型训练方法：模态对齐与后训练</h1><p class="lead" data-post-meta>2026-07 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录"><a class="toc-link toc-level-2" href="#第一层-模态表示和-tokenization" data-toc-id="第一层-模态表示和-tokenization">第一层：模态表示和 tokenization</a>
 <a class="toc-link toc-level-2" href="#第二层-模态对齐预训练" data-toc-id="第二层-模态对齐预训练">第二层：模态对齐预训练</a>
 <a class="toc-link toc-level-2" href="#第三层-多模态指令微调" data-toc-id="第三层-多模态指令微调">第三层：多模态指令微调</a>
 <a class="toc-link toc-level-2" href="#第四层-语音生成和流式输出训练" data-toc-id="第四层-语音生成和流式输出训练">第四层：语音生成和流式输出训练</a>

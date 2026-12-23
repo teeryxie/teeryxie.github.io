@@ -6,8 +6,9 @@
   <title>Tianyu Xie — Real-Time Multimodal AI</title>
   <meta name="description" content="Tianyu Xie works on full-duplex multimodal AI at Telos and Xiamen University. His work includes Telos-Live-1, SocialOmni and training-free model orchestration.">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/home-academic.css?v=20261223-profile">
+  <link rel="stylesheet" href="/home-academic.css?v=20261223-layout">
   <script src="/publication-citations.js?v=20261223-counts" defer></script>
+  <script src="/site-ui.js" defer></script>
 </head>
 <body class="home-page">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a aria-current="page" href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -27,19 +28,26 @@
         <p>At <a href="https://www.telos-inc.com/">Telos</a>, I was responsible for <strong>pre-training</strong> <a href="#telos-title">Telos-Live-1</a> and building its <strong>data pipelines</strong>. I also work on post-training, with a focus on how models handle interruptions and follow-up questions.</p>
         <p>I’m an M.S. student in Artificial Intelligence at Xiamen University, advised by <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a> in the MAC Lab. My first-author work explores how to <a href="https://proceedings.mlr.press/v306/xie26t.html">coordinate vision and audio models</a> (ICML 2026) and how to tell <a href="https://mac-automl.github.io/SocialOmni/">when an assistant should join a conversation</a> (AAAI 2027).</p>
       </section>
-      <section class="home-section" aria-labelledby="telos-title">
-        <h2 id="telos-title">Featured Work · Telos-Live-1</h2>
-        <p>I built Telos’s first native <strong>omni-modal, full-duplex runtime</strong>. It lets the model process live audio and video while speaking. Tool calls run in the background, so you can interrupt a search, ask a follow-up question or change your request before the results come back.</p>
-        <p>In the FDB-v1.5 test of how well models ignore irrelevant interruptions, Telos-Live-1 scored <strong>75.0</strong>, compared with <strong>54.0</strong> for GPT-Live-1.</p>
-        <a class="architecture" href="/images/research/telos-live-1.svg"><img src="/images/research/telos-live-1.svg" width="1944" height="802" alt="Telos-Live-1 streaming architecture. Open the full-size diagram."></a>
-        <div class="home-links"><a href="https://www.telos-inc.com/research/introducing-telos-live-1">Model release</a><a href="/projects/#telos-live-1">Benchmarks &amp; contributions</a><a href="/images/research/telos-live-1.svg">Full-size diagram</a></div>
+      <section class="home-section feature" aria-labelledby="telos-title">
+        <h2 id="telos-title">Telos-Live-1</h2>
+        <div class="feature-body">
+          <div>
+            <p>I built Telos’s first native <strong>omni-modal, full-duplex runtime</strong>. It processes live audio and video while the model speaks. Tools run in the background, so you can interrupt a search or change your request before the results come back.</p>
+            <p>On the FDB-v1.5 test of ignoring irrelevant interruptions, Telos-Live-1 scored <strong>75.0</strong>, compared with <strong>54.0</strong> for <span class="model-name">GPT-Live-1</span>.</p>
+            <div class="home-links"><a href="https://www.telos-inc.com/research/introducing-telos-live-1">Model release</a><a href="/projects/#telos-live-1">Benchmarks &amp; contributions</a></div>
+          </div>
+          <figure>
+            <a class="architecture" href="/images/research/telos-live-1.svg" data-lightbox data-caption="Telos-Live-1 · Streaming architecture"><img src="/images/research/telos-live-1.svg" width="1944" height="802" alt="Expand the Telos-Live-1 streaming architecture diagram"></a>
+            <figcaption>Streaming architecture <a href="/images/research/telos-live-1.svg">Full size ↗</a></figcaption>
+          </figure>
+        </div>
       </section>
       <section id="publications" class="home-section" aria-labelledby="publications-title">
-        <h2 id="publications-title">Selected Research</h2>
+        <h2 id="publications-title">Selected research</h2>
         <div class="home-publications">
         <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2603.16859"><span class="publication-venue">AAAI 2027 · First author</span><img src="/images/research/socialomni.png" alt="SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a> <a class="citation-count" data-citation-count="socialomni" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
+          <a class="publication-image" href="https://arxiv.org/abs/2603.16859"><img src="/images/research/socialomni.png" alt="SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models overview" loading="lazy" decoding="async"></a>
+          <div class="publication-copy"><span class="publication-venue">AAAI 2027 · First author</span><h3><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a> <a class="citation-count" data-citation-count="socialomni" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
             <p class="paper-summary"><strong>How often does a good assistant miss its cue?</strong> In our evaluation of 11 systems, the GPT-4o pipeline gave the highest-rated replies but responded to only 30.47% of the prompts that called for an answer. VITA-1.5 covered 88.28% and ranked first after we accounted for missed turns.</p>
             <p class="home-authors"><strong>Tianyu Xie</strong>, Jinfa Huang, Yuexiao Ma, Rongfang Luo, Yan Yang, Wang Chen, Yuhui Zeng, Yixuan Zou, Qingchuan Ma, Zhiqiang Lu, Ruize Fang, Jiebo Luo, Xiawu Zheng</p>
             <div class="home-links"><a href="https://arxiv.org/abs/2603.16859">Paper</a><a href="https://mac-automl.github.io/SocialOmni/">Leaderboard</a><a href="https://mac-automl.github.io/SocialOmni/#examples">Examples</a><a href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a><button class="cite-button" type="button" data-cite="socialomni">Cite</button></div>
@@ -47,8 +55,8 @@
           </div>
         </article>
         <article class="home-publication">
-          <a class="publication-image" href="https://proceedings.mlr.press/v306/xie26t.html"><span class="publication-venue">ICML 2026 · First author</span><img src="/images/research/orchestration.png" alt="Training-Free Multimodal Large Language Model Orchestration overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://proceedings.mlr.press/v306/xie26t.html">Training-Free Multimodal Large Language Model Orchestration</a> <a class="citation-count" data-citation-count="orchestration" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
+          <a class="publication-image" href="https://proceedings.mlr.press/v306/xie26t.html"><img src="/images/research/orchestration.png" alt="Training-Free Multimodal Large Language Model Orchestration overview" loading="lazy" decoding="async"></a>
+          <div class="publication-copy"><span class="publication-venue">ICML 2026 · First author</span><h3><a href="https://proceedings.mlr.press/v306/xie26t.html">Training-Free Multimodal Large Language Model Orchestration</a> <a class="citation-count" data-citation-count="orchestration" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
             <p class="paper-summary"><strong>Can we upgrade an assistant without retraining its controller?</strong> We kept the controller fixed and swapped the vision and reasoning models. Video-MME accuracy rose from 65.58% to 72.31%.</p>
             <p class="home-authors"><strong>Tianyu Xie</strong>, Yuexiao Ma, Yuhang Wu, Wang Chen, Jiayi Ji, Tat-Seng Chua, Xiawu Zheng, Rongrong Ji</p>
             <div class="home-links"><a href="https://proceedings.mlr.press/v306/xie26t.html">Proceedings</a><a href="https://arxiv.org/abs/2508.10016">arXiv</a><a href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration">Code</a><button class="cite-button" type="button" data-cite="orchestration">Cite</button></div>
@@ -56,8 +64,8 @@
           </div>
         </article>
         <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2609.31948"><span class="publication-venue">arXiv 2026</span><img src="/images/research/duplex-mpe.png" alt="Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue</a> <a class="citation-count" data-citation-count="duplex-mpe" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
+          <a class="publication-image" href="https://arxiv.org/abs/2609.31948"><img src="/images/research/duplex-mpe.png" alt="Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue overview" loading="lazy" decoding="async"></a>
+          <div class="publication-copy"><span class="publication-venue">arXiv 2026</span><h3><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue</a> <a class="citation-count" data-citation-count="duplex-mpe" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
             <p class="paper-summary"><strong>Who was that question for?</strong> We paired direct and indirect requests in 2,000 group conversations. Across eight open-weight speech systems, we found no statistically significant change in response rates when speakers explicitly addressed the assistant.</p>
             <p class="home-authors">Chengqian Ma, Wenhao Feng, Weixuan Jin, Gaole Dai, <strong>Tianyu Xie</strong>, Yuexiao Ma, Zhaolu Kang, Xiangyu Zhao, Xiawu Zheng, Fei Chao</p>
             <div class="home-links"><a href="https://arxiv.org/abs/2609.31948">Paper</a><a href="https://step-out.github.io/Duplex-MPE-Page/">Project</a><button class="cite-button" type="button" data-cite="duplex-mpe">Cite</button></div>
@@ -68,14 +76,14 @@
         <p class="archive"><a href="/publications/">All publications →</a></p>
       </section>
       <section class="home-section" aria-labelledby="systems-title">
-        <h2 id="systems-title">Open Source &amp; Systems</h2>
-        <p><strong>SGLang-Omni.</strong> I fixed <a href="https://github.com/sgl-project/sglang-omni/pull/2002">audio alignment in Qwen3-Omni</a> for requests that mix video soundtracks with separate audio clips. I built an <a href="https://github.com/sgl-project/sglang-omni/pull/1950">evaluation pipeline</a> that reuses the same clips across models.</p>
-        <p><strong>vLLM-Omni.</strong> I built an <a href="https://github.com/vllm-project/vllm-omni/pull/7320">asynchronous evaluation client</a> that records failed requests separately from model answers so regressions can be traced back to individual examples.</p>
-        <p><strong>Cindy.</strong> I fixed <a href="https://github.com/makecindy/cindy/pull/22510">session recovery</a> for older conversations that had no saved account, without guessing between multiple accounts.</p>
+        <h2 id="systems-title">Open source &amp; systems</h2>
+        <p class="system-row"><strong>SGLang-Omni</strong><span>I fixed <a href="https://github.com/sgl-project/sglang-omni/pull/2002">audio alignment in Qwen3-Omni</a> for requests that mix video soundtracks with separate audio clips. I built an <a href="https://github.com/sgl-project/sglang-omni/pull/1950">evaluation pipeline</a> that reuses the same clips across models.</span></p>
+        <p class="system-row"><strong>vLLM-Omni</strong><span>I built an <a href="https://github.com/vllm-project/vllm-omni/pull/7320">asynchronous evaluation client</a> that records failed requests separately from model answers so regressions can be traced back to individual examples.</span></p>
+        <p class="system-row"><strong>Cindy</strong><span>I fixed <a href="https://github.com/makecindy/cindy/pull/22510">session recovery</a> for older conversations that had no saved account, without guessing between multiple accounts.</span></p>
         <a href="/projects/">All projects →</a>
       </section>
       <section id="news" class="home-section" aria-labelledby="news-title">
-        <h2 id="news-title">Recent Updates</h2>
+        <h2 id="news-title">Recent updates</h2>
         <ul class="home-news">
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2602.20980">CrystaL</a> was accepted to <strong>ICLR 2027</strong>.</div></li>
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2603.16859">SocialOmni</a> was accepted to <strong>AAAI 2027</strong>.</div></li>
@@ -102,7 +110,7 @@
         </details>
       </section>
       <section class="home-section" aria-labelledby="writing-title">
-        <h2 id="writing-title">Technical Writing</h2>
+        <h2 id="writing-title">Technical writing</h2>
         <ul>
           <li><a href="/blog/full-duplex-omni-core-user-experience/">Turn-taking and interruptions in full-duplex AI</a> (Chinese)</li>
           <li><a href="/blog/dataflow-harness-benchmark-data-flywheel/">Using evaluation feedback to improve training data</a> (Chinese)</li>
@@ -114,7 +122,7 @@
         <ul><li><strong>2025.09 – present</strong>, M.S. student in Artificial Intelligence, Xiamen University. Advisor: <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a>.</li><li><strong>2021.09 – 2025.06</strong>, B.S. in Data Science and Big Data Technology, Sichuan Agricultural University.</li></ul>
       </section>
       <section id="service" class="home-section" aria-labelledby="service-title">
-        <h2 id="service-title">Academic Service</h2>
+        <h2 id="service-title">Academic service</h2>
         <ul><li>Main Conference Reviewer, <a href="https://cvpr.thecvf.com/">CVPR 2027</a>.</li><li>Main Conference Reviewer, <a href="https://iclr.cc/">ICLR 2027</a>.</li><li>Program Committee Member, <a href="https://mmm2027.net/">MultiMedia Modeling (MMM) 2027</a>.</li><li>Main Conference Reviewer, <a href="https://nips.cc/">NeurIPS 2026</a>.</li></ul>
       </section>
       <details id="join-us" class="home-section">

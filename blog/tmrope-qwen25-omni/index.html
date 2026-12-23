@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qwen2.5-Omni 中的 TMRoPE：时间对齐位置编码 | Tianyu Xie</title><meta name="description" content="TMRoPE 为音频和视频建立共同时间坐标。位置对齐怎样帮助后续融合，又有哪些问题仍需训练与系统设计解决？">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
   <script src="/blog/blog-data.js?v=20261103-remove-note" defer></script>
-  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261012-stable" defer></script>
+  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261223-layout" defer></script>
 </head>
 <body class="blog-post" data-post-slug="tmrope-qwen25-omni">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a aria-current="page" href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -16,7 +16,7 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section><nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#为什么-omni-模型需要新的位置编码" data-toc-id="为什么-omni-模型需要新的位置编码">为什么 omni 模型需要新的位置编码</a>
 <a class="toc-link toc-level-2" href="#从-rope-到-m-rope-再到-tmrope" data-toc-id="从-rope-到-m-rope-再到-tmrope">从 RoPE 到 M-RoPE，再到 TMRoPE</a>
@@ -26,7 +26,7 @@
 <a class="toc-link toc-level-2" href="#和-agentic-rl-world-models-hci-的关系" data-toc-id="和-agentic-rl-world-models-hci-的关系">和 Agentic RL / World Models / HCI 的关系</a>
 <a class="toc-link toc-level-2" href="#工程上的优点与代价" data-toc-id="工程上的优点与代价">工程上的优点与代价</a>
 <a class="toc-link toc-level-2" href="#我对-tmrope-的理解" data-toc-id="我对-tmrope-的理解">我对 TMRoPE 的理解</a>
-<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>Qwen2.5-Omni 中的 TMRoPE：时间对齐位置编码</h1><p class="lead" data-post-meta>2026-06 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录"><a class="toc-link toc-level-2" href="#为什么-omni-模型需要新的位置编码" data-toc-id="为什么-omni-模型需要新的位置编码">为什么 omni 模型需要新的位置编码</a>
+<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>Qwen2.5-Omni 中的 TMRoPE：时间对齐位置编码</h1><p class="lead" data-post-meta>2026-06 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录"><a class="toc-link toc-level-2" href="#为什么-omni-模型需要新的位置编码" data-toc-id="为什么-omni-模型需要新的位置编码">为什么 omni 模型需要新的位置编码</a>
 <a class="toc-link toc-level-2" href="#从-rope-到-m-rope-再到-tmrope" data-toc-id="从-rope-到-m-rope-再到-tmrope">从 RoPE 到 M-RoPE，再到 TMRoPE</a>
 <a class="toc-link toc-level-2" href="#按时间交错组织音视频-token" data-toc-id="按时间交错组织音视频-token">按时间交错组织音视频 token</a>
 <a class="toc-link toc-level-2" href="#共同时间坐标如何帮助后续融合" data-toc-id="共同时间坐标如何帮助后续融合">共同时间坐标如何帮助后续融合</a>

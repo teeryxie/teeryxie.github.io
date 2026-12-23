@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VeRL-Omni：多模态强化学习后训练基础设施 | Tianyu Xie</title><meta name="description" content="VeRL-Omni 将多模态采样、异步奖励与分布式训练组织在一起。模型适配与版本依赖如何影响实验复现？">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
   <script src="/blog/blog-data.js?v=20261103-remove-note" defer></script>
-  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261012-stable" defer></script>
+  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261223-layout" defer></script>
 </head>
 <body class="blog-post" data-post-slug="verl-omni-rl-framework">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a aria-current="page" href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -16,7 +16,7 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section><nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#项目定位-从-verl-里长出来的多模态-rl-栈" data-toc-id="项目定位-从-verl-里长出来的多模态-rl-栈">项目定位：从 verl 里长出来的多模态 RL 栈</a>
 <a class="toc-link toc-level-2" href="#模型与算法的支持矩阵" data-toc-id="模型与算法的支持矩阵">模型与算法的支持矩阵</a>
@@ -28,7 +28,7 @@
 <a class="toc-link toc-level-2" href="#和我的研究方向的关系" data-toc-id="和我的研究方向的关系">和我的研究方向的关系</a>
 <a class="toc-link toc-level-2" href="#局限与风险" data-toc-id="局限与风险">局限与风险</a>
 <a class="toc-link toc-level-2" href="#我对-verl-omni-的理解" data-toc-id="我对-verl-omni-的理解">我对 VeRL-Omni 的理解</a>
-<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>VeRL-Omni：多模态强化学习后训练基础设施</h1><p class="lead" data-post-meta>2026-07 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录"><a class="toc-link toc-level-2" href="#项目定位-从-verl-里长出来的多模态-rl-栈" data-toc-id="项目定位-从-verl-里长出来的多模态-rl-栈">项目定位：从 verl 里长出来的多模态 RL 栈</a>
+<a class="toc-link toc-level-2" href="#参考资料" data-toc-id="参考资料">参考资料</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← 研究笔记</a></nav><h1 class="page-title" data-post-title>VeRL-Omni：多模态强化学习后训练基础设施</h1><p class="lead" data-post-meta>2026-07 · 研究笔记</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录"><a class="toc-link toc-level-2" href="#项目定位-从-verl-里长出来的多模态-rl-栈" data-toc-id="项目定位-从-verl-里长出来的多模态-rl-栈">项目定位：从 verl 里长出来的多模态 RL 栈</a>
 <a class="toc-link toc-level-2" href="#模型与算法的支持矩阵" data-toc-id="模型与算法的支持矩阵">模型与算法的支持矩阵</a>
 <a class="toc-link toc-level-2" href="#flowgrpo-把在线-rl-接到-flow-matching-上" data-toc-id="flowgrpo-把在线-rl-接到-flow-matching-上">FlowGRPO：把在线 RL 接到 flow matching 上</a>
 <a class="toc-link toc-level-2" href="#vllm-omni-rollout-多模态-rl-的吞吐核心" data-toc-id="vllm-omni-rollout-多模态-rl-的吞吐核心">vLLM-Omni rollout：多模态 RL 的吞吐核心</a>

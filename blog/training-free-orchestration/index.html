@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Training-Free Multimodal LLM Orchestration | Tianyu Xie</title><meta name="description" content="Coordinating pretrained modality experts through language-model routing, shared memory, and streaming interaction without joint retraining.">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
   <script src="/blog/blog-data.js?v=20261103-remove-note" defer></script>
-  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261012-stable" defer></script>
+  <script src="/site-ui.js" defer></script><script src="/blog/markdown.js?v=20261223-layout" defer></script>
 </head>
 <body class="blog-post" data-post-slug="training-free-orchestration">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a aria-current="page" href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -16,10 +16,10 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
-        </ul></section><nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#why-it-matters" data-toc-id="why-it-matters">Why it matters</a>
-<a class="toc-link toc-level-2" href="#links" data-toc-id="links">Links</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← Research notes</a></nav><h1 class="page-title" data-post-title>Training-Free Multimodal LLM Orchestration</h1><p class="lead" data-post-meta>2026 · Publications</p></header><details class="mobile-toc"><summary>本文目录</summary><nav aria-label="移动端本文目录"><a class="toc-link toc-level-2" href="#why-it-matters" data-toc-id="why-it-matters">Why it matters</a>
+        </ul></section><nav class="article-toc" aria-label="On this page"><strong>On this page</strong><div class="toc-links"><a class="toc-link toc-level-2" href="#why-it-matters" data-toc-id="why-it-matters">Why it matters</a>
+<a class="toc-link toc-level-2" href="#links" data-toc-id="links">Links</a></div></nav></aside><article class="content"><header class="inner-hero article-hero"><nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/blog/">← Research notes</a></nav><h1 class="page-title" data-post-title>Training-Free Multimodal LLM Orchestration</h1><p class="lead" data-post-meta>2026 · Publications</p></header><details class="mobile-toc"><summary>On this page</summary><nav aria-label="On this page"><a class="toc-link toc-level-2" href="#why-it-matters" data-toc-id="why-it-matters">Why it matters</a>
 <a class="toc-link toc-level-2" href="#links" data-toc-id="links">Links</a></nav></details><div class="markdown-body" data-markdown-article data-rendered="true"><p>Modern omni-modal assistants should not be rebuilt from scratch every time a new vision, audio, speech, or language expert appears. This work studies a more modular path: coordinate existing modality experts through an LLM-based orchestration layer, then make the system interactive through routing, memory, and streaming control.</p>
 <p>The key idea is <strong>training-free composition</strong>. Instead of paying the cost of end-to-end multimodal retraining, the system treats specialized models as callable experts and lets a language model decide when and how to use them. The design allows experts to be replaced independently and makes routing decisions available for inspection.</p>
 <h2 id="why-it-matters">Why it matters</h2>

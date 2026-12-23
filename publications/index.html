@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications | Tianyu Xie</title>
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
-  <link rel="stylesheet" href="/publications/institutions.css?v=20261029-refined">
+  <link rel="stylesheet" href="/site.css?v=20261223-layout">
+  <link rel="stylesheet" href="/publications/institutions.css?v=20261223-layout">
   <script src="/site-ui.js" defer></script>
-  <script src="/publications.js" defer></script>
+  <script src="/publications.js?v=20261223-layout" defer></script>
   <script src="/publication-citations.js?v=20261223-counts" defer></script>
 </head>
 <body class="publications-page">
@@ -19,18 +19,20 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section></aside>
     <article class="content">
       <header class="inner-hero">
         <h1 class="page-title">Publications</h1>
-        <p class="lead">Published papers, preprints, and submissions. Venue and status labels distinguish accepted work from manuscripts and earlier versions.</p>
+        <p class="meta"><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a> · <span data-citations-updated>Citation counts update weekly.</span></p>
       </header>
       <section class="coauthor-institutions" aria-labelledby="institutions-title">
-        <h2 id="institutions-title">Co-author Institutions</h2>
-        <p>Universities represented by co-authors on my papers.</p>
-        <ul class="institution-grid">
+        <div class="institution-header">
+          <h2 id="institutions-title">Co-author institutions</h2>
+          <button type="button" aria-controls="institutions" aria-expanded="false" hidden>Show all</button>
+        </div>
+        <ul id="institutions" class="institution-grid" aria-labelledby="institutions-title" tabindex="0">
           <li><a href="https://www.xmu.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="Xiamen University" title="Xiamen University"><span class="institution-mark"><img src="/images/logos/xmu.svg" alt="" width="56" height="56"></span><span>Xiamen</span></a></li>
           <li><a href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="Peking University" title="Peking University"><span class="institution-mark"><img src="/images/institutions/pku.png" alt="" width="56" height="56"></span><span>Peking</span></a></li>
           <li><a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="Tsinghua University" title="Tsinghua University"><span class="institution-mark"><img src="/images/institutions/tsinghua.png" alt="" width="56" height="56"></span><span>Tsinghua</span></a></li>
@@ -46,7 +48,6 @@
           <li><a href="https://www.sicau.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="Sichuan Agricultural University" title="Sichuan Agricultural University"><span class="institution-mark"><img src="/images/logos/sicau.svg" alt="" width="56" height="56"></span><span>Sichuan Agricultural</span></a></li>
         </ul>
       </section>
-      <p class="meta"><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a> · <span data-citations-updated>Citation counts update weekly.</span></p>
       <div class="publication-tools">
         <div class="publication-filter" data-publication-filters aria-label="Publication filters">
           <button class="active" type="button" data-filter="all" aria-pressed="true">All</button>
