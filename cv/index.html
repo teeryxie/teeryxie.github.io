@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV | Tianyu Xie</title>
+  <meta name="description" content="Tianyu Xie’s research and engineering experience at Telos and Xiamen University, first-author papers, open-source contributions and academic service.">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261223-profile">
-  <link rel="stylesheet" href="/cv/print.css" media="print">
+  <link rel="stylesheet" href="/site.css?v=20261223-cv">
+  <link rel="stylesheet" href="/cv/print.css?v=20261223-cv" media="print">
 </head>
 <body class="cv-page">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a href="/blog/">Notes</a><a aria-current="page" href="/cv/">CV</a></nav></header>
@@ -20,140 +21,130 @@
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section></aside>
     <article class="content">
-      <header class="inner-hero">
+      <header class="cv-header">
         <h1 class="page-title">Curriculum Vitae</h1>
-        <p class="lead">I work on real-time multimodal AI at Telos and am pursuing an M.S. in Artificial Intelligence at Xiamen University. My research focuses on how assistants follow conversations, handle interruptions and decide when to speak.</p>
-        <p><a href="mailto:teery@xmumac.com">teery@xmumac.com</a> · <a href="mailto:teery@stu.xmu.edu.cn">teery@stu.xmu.edu.cn</a></p>
+        <address>
+          <a href="mailto:teery@xmumac.com">teery@xmumac.com</a>
+          <a href="mailto:teery@stu.xmu.edu.cn">teery@stu.xmu.edu.cn</a>
+        </address>
       </header>
 
       <section class="section" aria-labelledby="industry-research-title">
-        <div class="section-head"><h2 id="industry-research-title">Industry Research</h2></div>
-        <h3><a href="https://www.telos-inc.com/">Telos</a> · July 2026 – present</h3>
-        <p>I was responsible for <strong>pre-training and data pipelines</strong> for <a href="https://www.telos-inc.com/research/introducing-telos-live-1">Telos-Live-1</a> and contributed to post-training. I built Telos’s first native omni-modal, full-duplex runtime so users can interrupt or revise a request while tools run in the background.</p>
-        <p>At release, the model scored 75.0 on ignoring irrelevant interruptions on FDB-v1.5, <a href="/projects/#telos-live-1">21 points ahead of GPT-Live-1</a>.</p>
+        <div class="section-head"><h2 id="industry-research-title">Research Experience</h2></div>
+        <div class="cv-heading">
+          <h3><a href="https://www.telos-inc.com/">Telos</a> · Full-Duplex Multimodal Models</h3>
+          <span><time datetime="2026-07">Jul 2026</time> – Present</span>
+        </div>
+        <p class="cv-intro">For <a href="https://www.telos-inc.com/research/introducing-telos-live-1">Telos-Live-1</a>, I was responsible for <strong>pre-training and data pipelines</strong> and contributed to post-training.</p>
+        <ul class="cv-work">
+          <li><strong>Training data.</strong> I aligned audio, video and tool calls on a shared timeline so the model could learn to respond to interruptions without seeing future tool results.</li>
+          <li><strong>Interaction runtime.</strong> I built Telos’s first native omni-modal, full-duplex runtime. Users can interrupt or revise a request while tools run in the background.</li>
+          <li><strong>Evaluation.</strong> Telos-Live-1 achieved state-of-the-art results on full-duplex interaction benchmarks at release. On FDB-v1.5 it scored <strong>75.0</strong> for ignoring irrelevant interruptions, <a href="/projects/#telos-live-1">21 points ahead of GPT-Live-1</a>.</li>
+        </ul>
       </section>
 
-      <section class="section">
-        <div class="section-head"><h2><svg class="section-icon" aria-hidden="true"><use href="/images/icons.svg#education"></use></svg>Education</h2></div>
-        <div class="edu-grid">
-          <article class="edu-card">
-            <img src="/images/logos/xmu.svg" alt="Xiamen University logo">
-            <div>
+      <section class="section" aria-labelledby="papers">
+        <div class="section-head"><h2 id="papers">First-Author Papers</h2><a href="/publications/">All publications →</a></div>
+        <article class="cv-paper">
+          <div class="venue">AAAI 2027</div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a></h3>
+            <p>I designed a benchmark of <strong>2,200 audiovisual examples</strong> to evaluate speaker identification, turn-taking and response quality. Among 11 systems, the GPT-4o pipeline gave the highest-rated replies but responded to just <strong>30.47%</strong> of prompts that called for an answer.</p>
+            <div class="cv-links"><a href="https://mac-automl.github.io/SocialOmni/">Leaderboard</a><a href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a></div>
+          </div>
+        </article>
+        <article class="cv-paper">
+          <div class="venue">ICML 2026</div>
+          <div>
+            <h3><a href="https://proceedings.mlr.press/v306/xie26t.html">Training-Free Multimodal Large Language Model Orchestration</a></h3>
+            <p>I built a language model controller that routes requests to specialist models and reuses audio and video evidence across turns. Replacing the vision and reasoning models raised Video-MME accuracy <strong>from 65.58% to 72.31%</strong> without retraining the controller.</p>
+            <div class="cv-links"><a href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration">Code</a><a href="/blog/training-free-orchestration/">Research note</a></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="systems">
+        <div class="section-head"><h2 id="systems">Open Source</h2><a href="/projects/#contributions-title">Project details →</a></div>
+        <dl class="cv-rows">
+          <div>
+            <dt>SGLang-Omni</dt>
+            <dd>I fixed <a href="https://github.com/sgl-project/sglang-omni/pull/2002">audio alignment</a> for Qwen3-Omni requests that mix video soundtracks with separate audio clips. My <a href="https://github.com/sgl-project/sglang-omni/pull/1950">evaluation pipeline</a> reproduced all <strong>399</strong> archived scores without rerunning the judge model.</dd>
+          </div>
+          <div>
+            <dt>vLLM-Omni</dt>
+            <dd>I built an <a href="https://github.com/vllm-project/vllm-omni/pull/7320">asynchronous evaluation client</a> and nightly GPU regression checks that save failed requests for replay.</dd>
+          </div>
+          <div>
+            <dt>Cindy</dt>
+            <dd>I fixed <a href="https://github.com/makecindy/cindy/pull/22510">session recovery</a> for conversations with no saved account. The fallback selects a default only when there is a single match.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="education">
+        <div class="section-head"><h2 id="education">Education</h2></div>
+        <article class="cv-school">
+          <img src="/images/logos/xmu.svg" width="48" height="48" alt="">
+          <div>
+            <div class="cv-heading">
               <h3>Xiamen University</h3>
-              <p>MAC Lab · Artificial Intelligence · M.S. student · 2025.09 - Present</p>
-              <p>Advisor: <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a></p>
-              <div class="tag-row"><span class="tag">Omni-modal &amp; Full-Duplex Interaction</span></div>
+              <span><time datetime="2025-09">Sep 2025</time> – Present</span>
             </div>
-          </article>
-          <article class="edu-card">
-            <img src="/images/logos/sicau.svg" alt="Sichuan Agricultural University logo">
-            <div>
+            <p>M.S. in Artificial Intelligence · MAC Lab · Advised by <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a></p>
+            <p class="meta">Omni-modal models and full-duplex interaction</p>
+          </div>
+        </article>
+        <article class="cv-school">
+          <img src="/images/logos/sicau.svg" width="48" height="48" alt="">
+          <div>
+            <div class="cv-heading">
               <h3>Sichuan Agricultural University</h3>
-              <p>College of Information Engineering · Data Science and Big Data Technology · B.S. · 2021.09 - 2025.06</p>
-              <div class="tag-row"><span class="tag">Large Language Models &amp; Computer Vision</span></div>
+              <span><time datetime="2021-09">Sep 2021</time> – <time datetime="2025-06">Jun 2025</time></span>
             </div>
-          </article>
-        </div>
+            <p>B.S. in Data Science and Big Data Technology · College of Information Engineering</p>
+            <p class="meta">Large language models and computer vision</p>
+          </div>
+        </article>
       </section>
 
-      <section class="section">
-        <div class="section-head"><h2><svg class="section-icon" aria-hidden="true"><use href="/images/icons.svg#paper"></use></svg>Selected Research</h2></div>
-        <div class="cv-list">
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#agent"></use></svg><div><strong><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a></strong><p>AAAI 2027 · <strong>First author</strong>. I designed a benchmark of 2,200 audiovisual examples to separate speaker recognition, the decision to speak and response quality. We evaluated 11 systems and showed how missed turns change the ranking.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#orchestration"></use></svg><div><strong><a href="https://proceedings.mlr.press/v306/xie26t.html">Training-Free Multimodal Large Language Model Orchestration</a></strong><p>ICML 2026 · <strong>First author</strong>. I designed a language model controller that routes requests to audio and vision specialists, reuses evidence across turns and handles spoken interruptions.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#paper"></use></svg><div><strong><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue</a></strong><p>arXiv 2026 · Co-author. Continuous-audio evaluation of when an assistant should answer, stay silent, or stop speaking in multi-party full-duplex dialogue.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#paper"></use></svg><div><strong><a href="https://arxiv.org/abs/2602.20980">CrystaL: Seeing Less to Learn Better Visual Latents</a></strong><p>ICLR 2027 · Co-author. Visual latent reasoning through alignment between intact and corrupted image inputs.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#paper"></use></svg><div><strong><a href="https://arxiv.org/abs/2607.23265">WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation</a></strong><p>AAAI 2027 · Co-author. Training-free video token compression using wavelets to separate temporal redundancy from spatial detail.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#video"></use></svg><div><strong><a href="https://arxiv.org/abs/2603.00512">Wavelet-based Frame Selection by Detecting Semantic Boundary for Long Video Understanding</a></strong><p>CVPR 2026 · Fourth author. Training-free long-video frame selection with wavelet-based semantic-boundary detection and adaptive frame allocation.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#database"></use></svg><div><strong><a href="https://arxiv.org/abs/2605.17278">A2RBench: An Automatic Paradigm for Formally Verifiable Abstract Reasoning Benchmark Generation</a></strong><p>ICML 2026 · Fourth author. Automatic generation, augmentation, verification, and analysis for formally grounded abstract reasoning benchmarks.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#paper"></use></svg><div><strong><a href="https://arxiv.org/abs/2608.14655">Diagnosing and Mitigating Perception-Decision Misalignment in Omni-LLMs via Modality Subspace Activation</a></strong><p>arXiv 2026 · Co-author. Diagnoses whether decisions depend on multimodal evidence and rebalances modality contributions during inference without additional training.</p></div></article>
-          <article><svg class="cv-icon" aria-hidden="true"><use href="/images/icons.svg#paper"></use></svg><div><strong><a href="https://arxiv.org/abs/2602.12936">Unleashing MLLMs on the Edge: A Unified Framework for Cross-Modal ReID via Adaptive SVD Distillation</a></strong><p>arXiv 2026 · Co-author. A unified model for matching identities across images, infrared, sketches, and text, with knowledge distillation for edge deployment.</p></div></article>
-        </div>
-        <p><a href="/publications/">Full publication list →</a></p>
+      <section class="section" aria-labelledby="collaborations">
+        <div class="section-head"><h2 id="collaborations">Selected Collaborations</h2></div>
+        <ul class="cv-papers">
+          <li><span class="venue">ICLR 2027</span><a href="https://arxiv.org/abs/2602.20980">CrystaL: Seeing Less to Learn Better Visual Latents</a></li>
+          <li><span class="venue">AAAI 2027</span><a href="https://arxiv.org/abs/2607.23265">WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation</a></li>
+          <li><span class="venue">CVPR 2026</span><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Wavelet-based_Frame_Selection_by_Detecting_Semantic_Boundary_for_Long_Video_CVPR_2026_paper.html">Wavelet-based Frame Selection by Detecting Semantic Boundary for Long Video Understanding</a></li>
+          <li><span class="venue">ICML 2026</span><a href="https://proceedings.mlr.press/v306/ma26y.html">A2RBench: An Automatic Paradigm for Formally Verifiable Abstract Reasoning Benchmark Generation</a></li>
+          <li><span class="venue">arXiv 2026</span><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue</a></li>
+          <li><span class="venue">arXiv 2026</span><a href="https://arxiv.org/abs/2611.31201">Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness</a></li>
+          <li><span class="venue">arXiv 2026</span><a href="https://arxiv.org/abs/2608.14655">Diagnosing and Mitigating Perception-Decision Misalignment in Omni-LLMs via Modality Subspace Activation</a></li>
+          <li><span class="venue">arXiv 2026</span><a href="https://arxiv.org/abs/2602.12936">Unleashing MLLMs on the Edge: A Unified Framework for Cross-Modal ReID via Adaptive SVD Distillation</a></li>
+        </ul>
       </section>
 
-      <section class="section">
-        <div class="section-head"><h2>Open-source Contributions</h2></div>
-        <p><strong>SGLang-Omni.</strong> I added <a href="https://github.com/sgl-project/sglang-omni/pull/2002">video soundtrack support</a> for Qwen3-Omni and built a <a href="https://github.com/sgl-project/sglang-omni/pull/1950">benchmark pipeline</a> that reproduced scores for all 399 archived judge responses.</p>
-        <p><strong>vLLM-Omni.</strong> I developed an <a href="https://github.com/vllm-project/vllm-omni/pull/7320">asynchronous evaluation client</a> and nightly GPU regression checks for multimodal inference.</p>
-        <p><strong>Cindy.</strong> I fixed <a href="https://github.com/makecindy/cindy/pull/22510">session recovery</a> for older conversations and added tests for cases with multiple possible accounts.</p>
+      <section class="section" aria-labelledby="service">
+        <div class="section-head"><h2 id="service">Academic Service</h2></div>
+        <dl class="cv-rows">
+          <div><dt>Main conference reviewer</dt><dd><a href="https://cvpr.thecvf.com/">CVPR 2027</a> · <a href="https://iclr.cc/">ICLR 2027</a> · <a href="https://nips.cc/">NeurIPS 2026</a></dd></div>
+          <div><dt>Program committee member</dt><dd><a href="https://mmm2027.net/">MMM 2027</a></dd></div>
+        </dl>
       </section>
 
-      <section class="section">
-        <div class="section-head"><h2><svg class="section-icon" aria-hidden="true"><use href="/images/icons.svg#award"></use></svg>Selected Honors</h2></div>
-        <p>National Bronze Awards in the China International College Students’ Innovation Competition and the Challenge Cup. National Special Prize in the Certification Cup Mathematical Modeling Network Challenge.</p>
+      <section class="section" aria-labelledby="honors">
+        <div class="section-head"><h2 id="honors">Selected Honors</h2></div>
+        <dl class="cv-rows">
+          <div><dt>National Special Prize</dt><dd>Certification Cup Mathematical Modeling Network Challenge</dd></div>
+          <div><dt>National Bronze Awards</dt><dd>China International College Students’ Innovation Competition and Challenge Cup</dd></div>
+        </dl>
       </section>
 
-      <section class="section">
-        <div class="section-head"><h2><svg class="section-icon" aria-hidden="true"><use href="/images/icons.svg#service"></use></svg>Academic Service</h2></div>
-        <div class="service-list">
-          <article class="service-card">
-            <div class="service-logo"><strong>CVPR</strong></div>
-            <div class="service-body">
-              <div class="venue violet">CVPR 2027 · Main Conference Reviewer</div>
-              <h3>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2027)</h3>
-              <p class="cn-line">IEEE/CVF 计算机视觉与模式识别会议（CVPR 2027）</p>
-              <dl class="service-meta compact-meta">
-                <div><dt>Role / 角色</dt><dd>Reviewer for main conference <span lang="zh-CN">· 主会议审稿人</span></dd></div>
-                <div><dt>Year / 年份</dt><dd>2027</dd></div>
-                <div><dt>Official Site</dt><dd><a href="https://cvpr.thecvf.com/">cvpr.thecvf.com</a></dd></div>
-              </dl>
-            </div>
-          </article>
-          <article class="service-card">
-            <div class="service-logo"><strong>ICLR</strong></div>
-            <div class="service-body">
-              <div class="venue violet">ICLR 2027 · Main Conference Reviewer</div>
-              <h3>International Conference on Learning Representations (ICLR 2027)</h3>
-              <p class="cn-line">国际学习表征会议（ICLR 2027）</p>
-              <dl class="service-meta compact-meta">
-                <div><dt>Role / 角色</dt><dd>Reviewer for main conference <span lang="zh-CN">· 主会议审稿人</span></dd></div>
-                <div><dt>Year / 年份</dt><dd>2027</dd></div>
-                <div><dt>Official Site</dt><dd><a href="https://iclr.cc/">iclr.cc</a></dd></div>
-              </dl>
-            </div>
-          </article>
-          <article class="service-card">
-            <div class="service-logo">
-              <img class="service-logo-monochrome" src="/images/logos/mmm2027.png" alt="MMM 2027 logo">
-            </div>
-            <div class="service-body">
-              <div class="venue violet">MMM 2027 · Program Committee Member</div>
-              <h3>33rd International Conference on MultiMedia Modeling (MMM 2027)</h3>
-              <p class="cn-line">第 33 届国际多媒体建模会议（MMM 2027）</p>
-              <dl class="service-meta compact-meta">
-                <div><dt>Role / 角色</dt><dd>Program Committee Member <span lang="zh-CN">· 程序委员会成员</span></dd></div>
-                <div><dt>Year / 年份</dt><dd>2027</dd></div>
-                <div><dt>Official Site</dt><dd><a href="https://mmm2027.net/">mmm2027.net</a></dd></div>
-              </dl>
-            </div>
-          </article>
-          <article class="service-card">
-            <div class="service-logo">
-              <img src="/images/logos/neurips.svg" alt="NeurIPS logo">
-            </div>
-            <div class="service-body">
-              <div class="venue violet">NeurIPS 2026 · Main Conference Reviewer</div>
-              <h3>Conference on Neural Information Processing Systems (NeurIPS)</h3>
-              <p class="cn-line">神经信息处理系统会议（NeurIPS）</p>
-              <dl class="service-meta compact-meta">
-                <div><dt>Role / 角色</dt><dd>Reviewer for main conference <span lang="zh-CN">· 主会议审稿人</span></dd></div>
-                <div><dt>Year / 年份</dt><dd>2026</dd></div>
-                <div><dt>Official Site</dt><dd><a href="https://nips.cc/">nips.cc</a></dd></div>
-              </dl>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head"><h2><svg class="section-icon" aria-hidden="true"><use href="/images/icons.svg#skills"></use></svg>Skills</h2></div>
-        <div class="skill-groups">
-          <section><h3>Models &amp; Training</h3><div class="tag-row"><span class="tag">PyTorch</span><span class="tag">Megatron-LM</span><span class="tag">Swift</span><span class="tag">LLaMA-Factory</span><span class="tag">DeepSpeed</span><span class="tag">PPO</span><span class="tag">GRPO</span><span class="tag">LoRA / SFT</span></div></section>
-          <section><h3>Inference &amp; Agents</h3><div class="tag-row"><span class="tag">vLLM-Omni</span><span class="tag">SGLang-Omni</span><span class="tag">Evaluation automation</span><span class="tag">Regression testing</span><span class="tag">LangGraph</span><span class="tag">LangChain</span></div></section>
-          <section><h3>Systems</h3><div class="tag-row"><span class="tag">SLURM multi-GPU training</span><span class="tag">Python</span><span class="tag">Linux</span><span class="tag">C++</span></div></section>
-          <section><h3>Research</h3><div class="tag-row"><span class="tag">Computer Vision</span><span class="tag">Generative LLMs</span></div></section>
-        </div>
+      <section class="section" aria-labelledby="skills">
+        <div class="section-head"><h2 id="skills">Technical Skills</h2></div>
+        <dl class="cv-rows">
+          <div><dt>Model training</dt><dd>PyTorch, Megatron-LM, Swift, DeepSpeed and LLaMA-Factory</dd></div>
+          <div><dt>Post-training</dt><dd>Supervised fine-tuning, LoRA, PPO and GRPO</dd></div>
+          <div><dt>Inference and evaluation</dt><dd>SGLang-Omni, vLLM-Omni, automated evaluation and regression testing</dd></div>
+          <div><dt>Systems</dt><dd>Python, C++, Linux and distributed training with Slurm</dd></div>
+        </dl>
       </section>
     </article>
   </main>

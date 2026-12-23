@@ -1,19 +1,17 @@
-@page { size: A4; margin: 14mm 16mm; }
-.masthead, .sidebar, .footer, .download, .section-icon, .cv-icon, .service-logo, .service-meta, .service-body p, .edu-card img { display: none; }
-.shell, .content, .section, .cv-list, .service-list, .award-list, .edu-grid { display: block; margin: 0; padding: 0; }
-.shell * { font-size: 10pt; line-height: 1.32; box-shadow: none; }
-.shell .page-title { font-size: 18pt; margin: 0; }
+@page { size: A4; margin: 15mm 16mm; }
+.masthead, .sidebar, .footer, .section-head > a, .cv-links, .cv-school img { display: none; }
+.shell, .cv-school, .cv-papers, .cv-rows { display: block; margin: 0; padding: 0; }
+body, .shell .venue, .shell .meta, .cv-heading span, .cv-header address { font-size: 10pt; line-height: 1.4; }
+.shell .page-title { font-size: 17pt; }
 .page-title::before { content: 'Tianyu Xie  /  '; }
-.shell .section-head { margin: 10pt 0 5pt; padding: 0; break-after: avoid; }
-.shell h2 { font-size: 13pt; }
-.shell h3, .shell p, .shell .tag-row { margin: 2pt 0; }
-.shell article:not(.content), .shell .tag, .shell .venue { display: block; padding: 0; margin: 4pt 0; border: none; break-inside: avoid; }
-.shell .tag { display: inline; margin-right: 5pt; }
-.shell a { color: #154976; text-decoration: none; }
-.shell .award-list li span, .shell .service-body h3 { display: none; }
-.shell .award-list li, .shell .skill-groups .tag-row, .shell .skill-groups h3 { display: inline; font-size: 10pt; font-weight: 400; }
-.award-list li + li::before { content: ' · '; }
-.shell .skill-groups { display: block; }
-.shell .skill-groups h3 { font-weight: bold; margin-right: 8pt; }
-.shell .skill-groups section { padding: 0; margin: 3pt 0; border: none; }
-.shell .section-head h2, .shell .edu-card h3 { font-size: 11pt; }
+.cv-page .section { margin-top: 14pt; }
+.cv-page .section-head { margin-bottom: 6pt; padding-bottom: 2pt; }
+.section-head h2 { font-size: 13pt; }
+.cv-page .content h3 { font-size: 11pt; }
+.cv-paper, .cv-papers li { grid-template-columns: 64pt minmax(0, 1fr); }
+.cv-rows > div { grid-template-columns: 122pt minmax(0, 1fr); }
+.cv-rows > div, .cv-papers li { margin-top: 4pt; }
+.cv-school + .cv-school, .cv-paper + .cv-paper { margin-top: 8pt; }
+.cv-heading, .section-head { break-after: avoid; }
+.cv-school, .cv-paper, .cv-rows > div, .cv-papers li, .cv-work li { break-inside: avoid; }
+.shell a { text-decoration: none; }
