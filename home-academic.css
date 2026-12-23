@@ -1,9 +1,9 @@
-@import url('/academic.css?v=20261223-layout');
+@import url('/academic.css?v=20261223-type');
 
 .home-content { min-width: 0; }
-.home-intro p { max-width: 860px; text-wrap: pretty; }
+.home-intro p { max-width: 810px; text-wrap: pretty; }
 .model-name, .home-intro a[href="#telos-title"] { white-space: nowrap; }
-.focus { font-size: 18px; color: var(--color-accent); }
+.focus { font-size: 20px; color: #254d77; }
 .home-section { margin-top: 34px; }
 .home-section ul { padding-left: 20px; margin: 0; }
 .home-section li { margin: 6px 0; }
@@ -23,7 +23,7 @@
 .publication-image { display: block; margin-top: 4px; }
 .publication-image img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); }
 .publication-venue { display: block; color: var(--highlight); margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: .035em; }
-.home-authors { margin: 8px 0; line-height: 1.55; color: var(--color-muted); font-size: 14px; }
+.home-authors { margin: 8px 0; line-height: 1.55; color: var(--color-muted); font-size: 15.5px; }
 .paper-summary { margin: 8px 0; text-wrap: pretty; }
 .system-row { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 3px 20px; }
 .archive, details p { margin-top: 14px; }
@@ -41,6 +41,7 @@ summary:hover { text-decoration: underline; }
   .publication-image { width: min(100%, 440px); }
 }
 @media (max-width: 650px) {
+  .home-intro p { margin-bottom: 14px; }
   .home-section { margin-top: 28px; }
   .home-news li { gap: 7px; }
   .system-row { grid-template-columns: minmax(0, 1fr); }

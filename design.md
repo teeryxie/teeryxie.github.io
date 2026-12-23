@@ -7,9 +7,10 @@ Applies to the homepage, publication archive, projects, CV, recommended resource
 `academic.css` owns the palette, Chinese and English font stack, global focus treatment, and navigation. `site.css` owns subpage components; `home-academic.css` owns the homepage layout. Do not add page-specific font families, remote font imports, hero backgrounds, gradients, or decorative cards.
 
 - White background, neutral text, underlined blue content links, thin grey rules.
-- Body: Trebuchet MS with PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Helvetica and Arial fallbacks. Code: SFMono-Regular, Menlo, Consolas and Liberation Mono.
-- Body 15px; long-form text 16px / 1.8; mobile long-form text 15px.
-- Page titles 29px / 24px on mobile; section headings 23px; article subheadings 19px.
+- Use Source Serif 4 Semibold for the name and English headings, Source Sans 3 for body text and navigation, and JetBrains Mono for code. Chinese articles keep sans-serif headings. Chinese glyphs use PingFang SC, Microsoft YaHei or Noto Sans CJK SC.
+- The local Latin variable fonts in `fonts/` come from Fontsource (Source Sans 3 and Source Serif 4 version 5.3.2, JetBrains Mono version 5.3.1). Keep the licenses with the fonts. Preload the two Source fonts and load the code font on demand.
+- Body text is 17px with 1.62 line spacing. Articles use 16px with 1.88 line spacing and 15px on phones.
+- Page titles are 35px on desktop and 27px on mobile. Paper titles are 20px and 18px respectively.
 - Shared navigation and personal profile. Articles keep the same profile and add a compact table of contents below it.
 - Maximum page width 1360px, 210px profile column, 48px gap. Article prose is at most 780px wide.
 - Publication and project rows use research images beside text. Blog index uses compact text rows. CV uses plain sections.

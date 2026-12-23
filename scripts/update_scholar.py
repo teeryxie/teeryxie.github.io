@@ -222,7 +222,7 @@ def render_imports(papers, archive):
         articles.append(f'''<article class="{article_class}" data-paper-filters="{filters}">
           {thumb}
           <div><div class="paper-status"><span class="venue gray">{venue_label}</span>{status}</div>
-            <h3><a href="{url}">{title}</a> <a class="citation-count" data-citation-count="{identifier}" href="{url}" hidden></a></h3>
+            <h3><a href="{url}">{title}</a>&nbsp;<a class="citation-count" data-citation-count="{identifier}" href="{url}" hidden></a></h3>
             <div class="meta">{authors}</div><p>{venue}</p>
             <div class="actions"><a class="action" href="{url}">Paper</a><button class="cite-button" type="button" data-cite="{identifier}">Cite</button></div>
           </div>
