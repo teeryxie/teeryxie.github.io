@@ -1,12 +1,12 @@
-.coauthor-institutions { margin: 20px 0 26px; }
+.coauthor-institutions { margin: 18px 0; }
 .coauthor-institutions h2 { font-size: 17px; }
 .institution-header { display: flex; align-items: center; gap: 12px; }
 .institution-header button { display: none; color: var(--color-accent); border: 0; background: none; padding: 6px 0; font-size: 13px; cursor: pointer; }
 .institution-grid {
   display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 12px 5px;
-  margin: 16px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -19,26 +19,32 @@
   font-size: 12px;
   line-height: 1.35;
   text-align: center;
+  text-wrap: balance;
   text-decoration: none;
 }
+.institution-grid a:hover, .institution-grid a:focus-visible { color: var(--color-accent); }
 .institution-mark { display: grid; place-items: center; width: 100%; height: 52px; }
 .institution-mark img { display: block; width: 44px; height: 44px; max-width: 100%; object-fit: contain; }
 .institution-mark--wide img { width: 100%; height: 52px; }
 .institution-mark--padded img { width: 66px; height: 60px; margin-block: -4px; }
 .institution-mark--vertical img { width: 76px; height: 66px; margin-block: -7px; }
 .institution-mark--compact img { width: 50px; height: 50px; }
+.research-labs .institution-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.research-labs .institution-mark { height: 44px; }
+.research-labs .institution-mark img { width: min(92px, 90%); height: 100%; min-height: 0; }
+.research-labs .institution-mark--ace img { width: min(76px, 72%); }
 @media (max-width: 1200px) {
-  .institution-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .institution-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .institution-mark--wide img { width: 90px; }
 }
 @media (max-width: 700px) {
   .coauthor-institutions { margin: 12px 0; }
   .institution-header button:not([hidden]) { display: block; }
-  .coauthor-institutions:has([aria-expanded="true"]) .institution-grid {
+  .institution-header:has([aria-expanded="true"]) + #institutions {
     grid-auto-flow: row;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .institution-grid {
+  #institutions {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: calc((100% - 15px) / 4);
@@ -46,9 +52,11 @@
     overflow-x: auto;
     scrollbar-width: thin;
     scroll-snap-type: x proximity;
-
     padding: 3px 2px 6px;
   }
-  .institution-grid li { scroll-snap-align: start; }
+  #institutions li { scroll-snap-align: start; }
+  .research-labs .institution-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
+  .research-labs .institution-mark { height: 34px; }
+  .research-labs .institution-mark img { max-width: min(74px, 84%); }
   .institution-grid a:focus-visible { outline-offset: -2px; }
 }
