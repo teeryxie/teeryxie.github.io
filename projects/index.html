@@ -48,18 +48,18 @@
             <h2>SGLang-Omni</h2>
             <p>I added support for video soundtracks in Qwen3-Omni. When a request mixes videos with separate audio clips, I match each track to the corresponding input token. I tested the ordering with two recordings reading out different numbers.</p>
             <p>I also built an evaluation pipeline that caches clips up to each decision point. It counts failed requests in the denominator so service errors cannot inflate accuracy. Replaying 399 saved judge responses reproduced every original score.</p>
-            <div class="actions"><a class="action" href="https://github.com/sgl-project/sglang-omni">Upstream repository</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pulls?q=is%3Apr+author%3Ateeryxie">My pull requests</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/2002">Audio alignment</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/1950">Benchmark pipeline</a><a class="action" href="https://sgl-project.github.io/sglang-omni/">Documentation</a></div>
+            <div class="actions"><a class="action" href="https://github.com/sgl-project/sglang-omni">Upstream repository</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pulls?q=is%3Apr+author%3Ateeryxie">My pull requests</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/2002">Audio alignment · #2002 (merged)</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/1950">Benchmark pipeline · #1950 (merged)</a><a class="action" href="https://sgl-project.github.io/sglang-omni/">Documentation</a></div>
           </div>
         </article>
 
         <article class="project-entry">
           <a class="project-media" href="https://github.com/vllm-project/vllm-omni"><img src="/images/logos/vllm-omni.jpg" width="1584" height="290" alt="vLLM-Omni logo"></a>
           <div class="project-copy">
-            <div class="project-kicker">Inference Infrastructure · Contributor</div>
+            <div class="project-kicker">Inference Infrastructure · Proposed contribution</div>
             <h2>vLLM-Omni</h2>
             <p>I built an asynchronous client that clips audio and video at the same timestamp and sends them through the standard chat API. It records model outputs, request errors and judge scores separately.</p>
             <p>I added nightly GPU checks that replay a small set of examples and save failing requests for diagnosis. A mock server lets me check media processing and scoring independently of model inference.</p>
-            <div class="actions"><a class="action" href="https://github.com/vllm-project/vllm-omni">Upstream repository</a><a class="action" href="https://github.com/vllm-project/vllm-omni/pull/7320">Evaluation client</a><a class="action" href="https://vllm-omni.readthedocs.io/en/latest/">Documentation</a></div>
+            <div class="actions"><a class="action" href="https://github.com/vllm-project/vllm-omni">Upstream repository</a><a class="action" href="https://github.com/vllm-project/vllm-omni/pull/7320">Evaluation client · #7320 (open as of Dec 23, 2026)</a><a class="action" href="https://vllm-omni.readthedocs.io/en/latest/">Documentation</a></div>
           </div>
         </article>
 
@@ -97,9 +97,9 @@
             <h2>SocialOmni</h2>
             <p class="project-problem">Can an assistant tell who is speaking and whether to join in?</p>
             <p>I designed three tasks covering speaker identification, the decision to speak and response generation. We cut the audio and video at the decision point so the model cannot hear what happens next.</p>
-            <p>Across 11 systems, the GPT-4o pipeline gave the highest-quality replies when it spoke, but missed nearly seven in ten opportunities. Accounting for missed turns put VITA-1.5 first, with 88.28% coverage.</p>
+            <p>In Table 2 of our paper, GPT-4o ranked first for reply quality but answered only 39 of 128 prompts that called for a response. VITA-1.5 answered 113 and ranked first when missed turns counted as zero. The live leaderboard includes a separate VITA-1.5 run.</p>
             <dl class="project-facts"><div><dt>Role</dt><dd>First author</dd></div><div><dt>Dataset</dt><dd>2,000 perception items and 200 interaction examples</dd></div></dl>
-            <div class="actions"><a class="action" href="https://arxiv.org/abs/2603.16859">arXiv</a><a class="action" href="https://mac-automl.github.io/SocialOmni/">Leaderboard</a><a class="action" href="https://mac-automl.github.io/SocialOmni/#examples">Examples</a><a class="action" href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a class="action" href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a><a class="action" href="/blog/socialomni/">Research note</a></div>
+            <div class="actions"><a class="action" href="https://arxiv.org/abs/2603.16859">arXiv</a><a class="action" href="https://mac-automl.github.io/SocialOmni/#paper-results">Paper results</a><a class="action" href="https://mac-automl.github.io/SocialOmni/#results">Live leaderboard</a><a class="action" href="https://mac-automl.github.io/SocialOmni/#examples">Examples</a><a class="action" href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a class="action" href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a><a class="action" href="/blog/socialomni/">Research note</a></div>
             <p>Performance varies across perception, turn entry, and response generation. This offline protocol does not measure persistent streaming state or wall-clock latency.</p>
             <div class="tag-row"><span class="tag">Social Interaction</span><span class="tag">Audio-Visual</span><span class="tag">Evaluation</span></div>
           </div>
