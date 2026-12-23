@@ -1,17 +1,27 @@
 @page { size: A4; margin: 15mm 16mm; }
-.masthead, .sidebar, .footer, .section-head > a, .cv-links, .cv-school img { display: none; }
+.masthead, .sidebar, .footer, .section-head > a, .cv-links, .cv-school img,
+.cv-cover, .cv-header .ui-icon, .cv-score meter, .cv-result a, .cv-papers a::after { display: none; }
 .shell, .cv-school, .cv-papers, .cv-rows { display: block; margin: 0; padding: 0; }
-body, .shell .venue, .shell .meta, .cv-heading span, .cv-header address { font-size: 10pt; line-height: 1.4; }
+.cv-page .content, .shell .venue, .shell .meta, .cv-heading > span, .cv-header address,
+.cv-heading h3 span, .cv-result, .cv-result figcaption, .cv-result p, .cv-score strong, .cv-open dt { font-size: 10pt; line-height: 1.4; }
 .shell .page-title { font-size: 17pt; }
 .page-title::before { content: 'Tianyu Xie  /  '; }
-.cv-page .section { margin-top: 14pt; }
-.cv-page .section-head { margin-bottom: 6pt; padding-bottom: 2pt; }
-.section-head h2 { font-size: 13pt; }
-.cv-page .content h3 { font-size: 11pt; }
-.cv-paper, .cv-papers li { grid-template-columns: 64pt minmax(0, 1fr); }
-.cv-rows > div { grid-template-columns: 122pt minmax(0, 1fr); }
-.cv-rows > div, .cv-papers li { margin-top: 4pt; }
+.cv-page .section { margin-top: 13pt; }
+.cv-page .section-head { margin-bottom: 6pt; padding: 0; }
+.cv-page .section-head h2 { font-size: 13pt; }
+.cv-page .content h3, .cv-page .cv-heading h3 a { font-size: 11pt; }
+.cv-experience { grid-template-columns: 1fr 144pt; gap: 14pt; margin-top: 5pt; }
+.cv-work { gap: 4pt; }
+.cv-result { padding-left: 12pt; }
+.cv-score, .cv-page .content .cv-outcome { margin-top: 5pt; }
+.cv-paper { display: block; }
+.cv-page .cv-paper p { margin: 2pt 0; }
+.cv-page .cv-paper .venue { float: right; padding-left: 8pt; }
+.cv-papers li { grid-template-columns: 65pt minmax(0, 1fr); }
+.cv-rows > div { grid-template-columns: 123pt minmax(0, 1fr); }
+.cv-rows > div + div, .cv-papers li + li { margin-top: 5pt; border: none; padding: 0; }
 .cv-school + .cv-school, .cv-paper + .cv-paper { margin-top: 8pt; }
 .cv-heading, .section-head { break-after: avoid; }
-.cv-school, .cv-paper, .cv-rows > div, .cv-papers li, .cv-work li { break-inside: avoid; }
-.shell a { text-decoration: none; }
+.cv-school, .cv-paper, .cv-rows > div, .cv-papers li, .cv-experience { break-inside: avoid; }
+.shell .content a { text-decoration: none; }
+.section[aria-labelledby="collaborations"] { break-before: page; }

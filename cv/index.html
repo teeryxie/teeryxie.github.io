@@ -6,8 +6,8 @@
   <title>CV | Tianyu Xie</title>
   <meta name="description" content="Tianyu Xie’s research and engineering experience at Telos and Xiamen University, first-author papers, open-source contributions and academic service.">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261223-cv">
-  <link rel="stylesheet" href="/cv/print.css?v=20261223-cv" media="print">
+  <link rel="stylesheet" href="/site.css?v=20261223-vita">
+  <link rel="stylesheet" href="/cv/print.css?v=20261223-vita" media="print">
 </head>
 <body class="cv-page">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a href="/blog/">Notes</a><a aria-current="page" href="/cv/">CV</a></nav></header>
@@ -24,48 +24,60 @@
       <header class="cv-header">
         <h1 class="page-title">Curriculum Vitae</h1>
         <address>
+          <svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg#mail"></use></svg>
           <a href="mailto:teery@xmumac.com">teery@xmumac.com</a>
           <a href="mailto:teery@stu.xmu.edu.cn">teery@stu.xmu.edu.cn</a>
         </address>
       </header>
 
       <section class="section" aria-labelledby="industry-research-title">
-        <div class="section-head"><h2 id="industry-research-title">Research Experience</h2></div>
+        <div class="section-head"><h2 id="industry-research-title">Research experience</h2></div>
         <div class="cv-heading">
-          <h3><a href="https://www.telos-inc.com/">Telos</a> · Full-Duplex Multimodal Models</h3>
+          <h3><a href="https://www.telos-inc.com/">Telos</a> <span>Full-duplex multimodal models</span></h3>
           <span><time datetime="2026-07">Jul 2026</time> – Present</span>
         </div>
-        <p class="cv-intro">For <a href="https://www.telos-inc.com/research/introducing-telos-live-1">Telos-Live-1</a>, I was responsible for <strong>pre-training and data pipelines</strong> and contributed to post-training.</p>
-        <ul class="cv-work">
-          <li><strong>Training data.</strong> I aligned audio, video and tool calls on a shared timeline so the model could learn to respond to interruptions without seeing future tool results.</li>
-          <li><strong>Interaction runtime.</strong> I built Telos’s first native omni-modal, full-duplex runtime. Users can interrupt or revise a request while tools run in the background.</li>
-          <li><strong>Evaluation.</strong> Telos-Live-1 achieved state-of-the-art results on full-duplex interaction benchmarks at release. On FDB-v1.5 it scored <strong>75.0</strong> for ignoring irrelevant interruptions, <a href="/projects/#telos-live-1">21 points ahead of GPT-Live-1</a>.</li>
-        </ul>
+        <div class="cv-experience">
+          <div class="cv-work">
+            <p>I was responsible for <strong>pre-training and data pipelines</strong> for <a href="https://www.telos-inc.com/research/introducing-telos-live-1">Telos-Live-1</a> and contributed to post-training.</p>
+            <p>I aligned audio, video and tool calls so the model could learn from interruptions without seeing future tool results.</p>
+            <p>I built Telos’s first <strong>native omni-modal, full-duplex runtime</strong>. Users can interrupt or revise a request while tools run in the background.</p>
+          </div>
+          <figure class="cv-result">
+            <figcaption>Ignoring irrelevant interruptions</figcaption>
+            <p>FDB-v1.5 · Higher is better</p>
+            <div class="cv-score"><span>Telos-Live-1</span><strong>75.0</strong><meter min="0" max="100" value="75" aria-label="Telos-Live-1 score"></meter></div>
+            <div class="cv-score"><span>GPT-Live-1</span><strong>54.0</strong><meter min="0" max="100" value="54" aria-label="GPT-Live-1 score"></meter></div>
+            <a href="/projects/#telos-live-1">Benchmarks →</a>
+          </figure>
+        </div>
+        <p class="cv-outcome">At release, Telos-Live-1 achieved state-of-the-art results on full-duplex interaction benchmarks. It outscored GPT-Live-1 by <strong>21 points</strong> on the FDB-v1.5 interruption test.</p>
       </section>
 
       <section class="section" aria-labelledby="papers">
-        <div class="section-head"><h2 id="papers">First-Author Papers</h2><a href="/publications/">All publications →</a></div>
+        <div class="section-head"><h2 id="papers">First-author papers</h2><a href="/publications/">All publications →</a></div>
         <article class="cv-paper">
-          <div class="venue">AAAI 2027</div>
+          <a class="cv-cover" href="/images/papers/socialomni.jpg" aria-label="View the first page of SocialOmni"><img src="/images/papers/socialomni.jpg" alt="" width="105" height="136"></a>
           <div>
+            <div class="venue">AAAI 2027</div>
             <h3><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a></h3>
-            <p>I designed a benchmark of <strong>2,200 audiovisual examples</strong> to evaluate speaker identification, turn-taking and response quality. Among 11 systems, the GPT-4o pipeline gave the highest-rated replies but responded to just <strong>30.47%</strong> of prompts that called for an answer.</p>
-            <div class="cv-links"><a href="https://mac-automl.github.io/SocialOmni/">Leaderboard</a><a href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a></div>
+            <p>I designed a benchmark of <strong>2,200 audiovisual examples</strong> for speaker identification, turn-taking and response quality. The GPT-4o pipeline ranked first for reply quality among 11 systems but responded to only <strong>30.47%</strong> of prompts that called for an answer.</p>
+            <div class="cv-links"><a href="https://mac-automl.github.io/SocialOmni/"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg#award"></use></svg>Leaderboard</a><a href="https://github.com/MAC-AutoML/SocialOmni"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg#github"></use></svg>Code</a><a href="https://huggingface.co/datasets/alexisty/SocialOmni"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg#database"></use></svg>Dataset</a></div>
           </div>
         </article>
         <article class="cv-paper">
-          <div class="venue">ICML 2026</div>
+          <a class="cv-cover" href="/images/papers/orchestration.jpg" aria-label="View the first page of Training-Free Multimodal Large Language Model Orchestration"><img src="/images/papers/orchestration.jpg" alt="" width="105" height="136"></a>
           <div>
+            <div class="venue">ICML 2026</div>
             <h3><a href="https://proceedings.mlr.press/v306/xie26t.html">Training-Free Multimodal Large Language Model Orchestration</a></h3>
-            <p>I built a language model controller that routes requests to specialist models and reuses audio and video evidence across turns. Replacing the vision and reasoning models raised Video-MME accuracy <strong>from 65.58% to 72.31%</strong> without retraining the controller.</p>
-            <div class="cv-links"><a href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration">Code</a><a href="/blog/training-free-orchestration/">Research note</a></div>
+            <p>I built a controller that routes requests to specialist models and reuses audiovisual evidence across turns. Swapping the vision and reasoning models raised Video-MME accuracy from <strong>65.58% to 72.31%</strong> without retraining the controller.</p>
+            <div class="cv-links"><a href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg#github"></use></svg>Code</a><a href="/blog/training-free-orchestration/"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg#blog"></use></svg>Research note</a></div>
           </div>
         </article>
       </section>
 
       <section class="section" aria-labelledby="systems">
-        <div class="section-head"><h2 id="systems">Open Source</h2><a href="/projects/#contributions-title">Project details →</a></div>
-        <dl class="cv-rows">
+        <div class="section-head"><h2 id="systems">Open source</h2><a href="/projects/#contributions-title">All contributions →</a></div>
+        <dl class="cv-rows cv-open">
           <div>
             <dt>SGLang-Omni</dt>
             <dd>I fixed <a href="https://github.com/sgl-project/sglang-omni/pull/2002">audio alignment</a> for Qwen3-Omni requests that mix video soundtracks with separate audio clips. My <a href="https://github.com/sgl-project/sglang-omni/pull/1950">evaluation pipeline</a> reproduced all <strong>399</strong> archived scores without rerunning the judge model.</dd>
@@ -108,7 +120,7 @@
       </section>
 
       <section class="section" aria-labelledby="collaborations">
-        <div class="section-head"><h2 id="collaborations">Selected Collaborations</h2></div>
+        <div class="section-head"><h2 id="collaborations">Selected collaborations</h2></div>
         <ul class="cv-papers">
           <li><span class="venue">ICLR 2027</span><a href="https://arxiv.org/abs/2602.20980">CrystaL: Seeing Less to Learn Better Visual Latents</a></li>
           <li><span class="venue">AAAI 2027</span><a href="https://arxiv.org/abs/2607.23265">WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation</a></li>
@@ -122,15 +134,15 @@
       </section>
 
       <section class="section" aria-labelledby="service">
-        <div class="section-head"><h2 id="service">Academic Service</h2></div>
+        <div class="section-head"><h2 id="service">Academic service</h2></div>
         <dl class="cv-rows">
           <div><dt>Main conference reviewer</dt><dd><a href="https://cvpr.thecvf.com/">CVPR 2027</a> · <a href="https://iclr.cc/">ICLR 2027</a> · <a href="https://nips.cc/">NeurIPS 2026</a></dd></div>
-          <div><dt>Program committee member</dt><dd><a href="https://mmm2027.net/">MMM 2027</a></dd></div>
+          <div><dt>Program committee</dt><dd><a href="https://mmm2027.net/">MMM 2027</a></dd></div>
         </dl>
       </section>
 
       <section class="section" aria-labelledby="honors">
-        <div class="section-head"><h2 id="honors">Selected Honors</h2></div>
+        <div class="section-head"><h2 id="honors">Selected honors</h2></div>
         <dl class="cv-rows">
           <div><dt>National Special Prize</dt><dd>Certification Cup Mathematical Modeling Network Challenge</dd></div>
           <div><dt>National Bronze Awards</dt><dd>China International College Students’ Innovation Competition and Challenge Cup</dd></div>
@@ -138,7 +150,7 @@
       </section>
 
       <section class="section" aria-labelledby="skills">
-        <div class="section-head"><h2 id="skills">Technical Skills</h2></div>
+        <div class="section-head"><h2 id="skills">Technical skills</h2></div>
         <dl class="cv-rows">
           <div><dt>Model training</dt><dd>PyTorch, Megatron-LM, Swift, DeepSpeed and LLaMA-Factory</dd></div>
           <div><dt>Post-training</dt><dd>Supervised fine-tuning, LoRA, PPO and GRPO</dd></div>
