@@ -1,0 +1,19 @@
+@page { size: A4; margin: 14mm 16mm; }
+.masthead, .sidebar, .footer, .download, .section-icon, .cv-icon, .service-logo, .service-meta, .service-body p, .edu-card img { display: none; }
+.shell, .content, .section, .cv-list, .service-list, .award-list, .edu-grid { display: block; margin: 0; padding: 0; }
+.shell * { font-size: 10pt; line-height: 1.32; box-shadow: none; }
+.shell .page-title { font-size: 18pt; margin: 0; }
+.page-title::before { content: 'Tianyu Xie  /  '; }
+.shell .section-head { margin: 10pt 0 5pt; padding: 0; break-after: avoid; }
+.shell h2 { font-size: 13pt; }
+.shell h3, .shell p, .shell .tag-row { margin: 2pt 0; }
+.shell article:not(.content), .shell .tag, .shell .venue { display: block; padding: 0; margin: 4pt 0; border: none; break-inside: avoid; }
+.shell .tag { display: inline; margin-right: 5pt; }
+.shell a { color: #154976; text-decoration: none; }
+.shell .award-list li span, .shell .service-body h3 { display: none; }
+.shell .award-list li, .shell .skill-groups .tag-row, .shell .skill-groups h3 { display: inline; font-size: 10pt; font-weight: 400; }
+.award-list li + li::before { content: ' · '; }
+.shell .skill-groups { display: block; }
+.shell .skill-groups h3 { font-weight: bold; margin-right: 8pt; }
+.shell .skill-groups section { padding: 0; margin: 3pt 0; border: none; }
+.shell .section-head h2, .shell .edu-card h3 { font-size: 11pt; }

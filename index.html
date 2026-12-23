@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tianyu Xie / 谢天宇 | Academic Homepage</title>
-  <meta name="description" content="Tianyu Xie, master's student at Xiamen University. Research in omni-modal modeling, full-duplex interaction, and multimodal evaluation.">
+  <title>Tianyu Xie — Real-Time Multimodal AI</title>
+  <meta name="description" content="Tianyu Xie works on real-time multimodal AI at Telos and Xiamen University, from training full-duplex models to evaluating when they should speak.">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/home-academic.css?v=20261220-news">
-  <script src="/publication-citations.js?v=20261016-direct" defer></script>
+  <link rel="stylesheet" href="/home-academic.css?v=20261223-research">
+  <script src="/publication-citations.js?v=20261223-counts" defer></script>
 </head>
 <body class="home-page">
   <header class="masthead"><nav class="nav" aria-label="Primary navigation"><a aria-current="page" href="/">Home</a><a href="/publications/">Publications</a><a href="/projects/">Projects</a><a href="/resources/">Resources</a><a href="/blog/">Notes</a><a href="/cv/">CV</a></nav></header>
@@ -15,40 +15,81 @@
     <aside class="sidebar" aria-label="Personal profile"><section class="profile-card">
         <img class="avatar" src="/images/profile.png" alt="Portrait of Tianyu Xie" width="170" height="170">
         <h1 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h1>
-        <p class="affiliation">Xiamen University</p><p class="bio">M.S. student · MAC Lab</p>
+        <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
+          <li><a href="/cv/Tianyu-Xie.pdf" download>CV (PDF)</a></li>
         </ul></section></aside>
     <div class="home-content">
       <section id="about-me" class="home-intro" aria-label="About me">
-        <p>I am a master's student in Artificial Intelligence at Xiamen University, working with <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a> in the MAC Lab. I also work at <a href="https://www.telos-inc.com/">Telos</a>, where I conduct pre-training and post-training research on omni-modal, full-duplex interaction models.</p>
-        <p>My research interests lie in <strong>omni-modal modeling</strong> and <strong>full-duplex human–AI interaction</strong>. I focus on real-time multimodal understanding, cross-modal context and memory, and the evaluation of interactive models.</p>
+        <h2>Real-Time Multimodal Intelligence</h2>
+        <p class="focus">I build AI that knows when to listen, when to speak, and when to act.</p>
+        <p>At <a href="https://www.telos-inc.com/">Telos</a>, I work on pre-training and post-training for omni-modal, full-duplex models. I study how an assistant can follow a conversation, recognize an interruption and keep working on a task while talking with you.</p>
+        <p>I’m pursuing an M.S. in Artificial Intelligence at Xiamen University, advised by <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a> in the MAC Lab. My first-author papers explore <a href="https://proceedings.mlr.press/v306/xie26t.html">model orchestration</a> (ICML 2026) and <a href="https://mac-automl.github.io/SocialOmni/">when to join a conversation</a> (AAAI 2027).</p>
       </section>
       <section class="home-section" aria-labelledby="telos-title">
-        <h2 id="telos-title">Telos-Live-1</h2>
+        <h2 id="telos-title">Featured Work · Telos-Live-1</h2>
+        <p>Telos-Live-1 can follow live audio and video while speaking. I worked on three parts of the system.</p>
+        <ul class="contributions">
+          <li><strong>Model training.</strong> I contributed to pre-training and post-training for full-duplex interaction.</li>
+          <li><strong>Data pipelines.</strong> I helped build the pipelines that prepare multimodal conversations for training.</li>
+          <li><strong>Interaction runtime.</strong> I built the team’s first native omni-modal, full-duplex runtime. It keeps the conversation going while longer tasks run in the background.</li>
+        </ul>
+        <a class="architecture" href="/images/research/telos-live-1.svg"><img src="/images/research/telos-live-1.svg" width="1944" height="802" alt="Telos-Live-1 streaming architecture. Open the full-size diagram."></a>
+        <div class="home-links"><a href="https://www.telos-inc.com/research/introducing-telos-live-1">Model release</a><a href="/projects/#telos-live-1">Benchmarks &amp; contributions</a><a href="/images/research/telos-live-1.svg">Full-size diagram</a></div>
+      </section>
+      <section id="publications" class="home-section" aria-labelledby="publications-title">
+        <h2 id="publications-title">Selected Research</h2>
+        <div class="home-publications">
         <article class="home-publication">
-          <a class="publication-image" href="https://www.telos-inc.com/research/introducing-telos-live-1"><img src="/images/research/telos-live-1.svg" width="1944" height="802" alt="Official Telos-Live-1 streaming multimodal architecture" decoding="async"></a>
-          <div class="publication-copy">
-            <h3>Real-time omni-modal, full-duplex interaction</h3>
-            <p>Telos-Live-1 listens, watches, reasons, uses tools, and speaks in real time, with frontier performance in the team's published evaluations.</p>
-            <p>I contributed to core model training and data pipelines and built Telos's first native omni-modal, full-duplex harness: the runtime that coordinates continuous interaction with asynchronous background tasks.</p>
-            <div class="home-links"><a href="https://www.telos-inc.com/research/introducing-telos-live-1">Release &amp; benchmarks</a><a href="/projects/#telos-live-1">My contributions</a></div>
+          <a class="publication-image" href="https://arxiv.org/abs/2603.16859"><span class="publication-venue">AAAI 2027 · First author</span><img src="/images/research/socialomni.png" alt="SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models overview" loading="lazy" decoding="async"></a>
+          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a> <a class="citation-count" data-citation-count="socialomni" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
+            <p class="paper-summary"><strong>When should an assistant join a conversation?</strong> Across 2,200 audio-visual examples and 11 models, we found that recognizing the speaker does not guarantee knowing when to speak or how to respond.</p>
+            <p class="home-authors"><strong>Tianyu Xie</strong>, Jinfa Huang, Yuexiao Ma, Rongfang Luo, Yan Yang, Wang Chen, Yuhui Zeng, Yixuan Zou, Qingchuan Ma, Zhiqiang Lu, Ruize Fang, Jiebo Luo, Xiawu Zheng</p>
+            <div class="home-links"><a href="https://arxiv.org/abs/2603.16859">Paper</a><a href="https://mac-automl.github.io/SocialOmni/">Leaderboard</a><a href="https://mac-automl.github.io/SocialOmni/#examples">Examples</a><a href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a><button class="cite-button" type="button" data-cite="socialomni">Cite</button></div>
+
           </div>
         </article>
+        <article class="home-publication">
+          <a class="publication-image" href="https://proceedings.mlr.press/v306/xie26t.html"><span class="publication-venue">ICML 2026 · First author</span><img src="/images/research/orchestration.png" alt="Training-Free Multimodal Large Language Model Orchestration overview" loading="lazy" decoding="async"></a>
+          <div class="publication-copy"><h3><a href="https://proceedings.mlr.press/v306/xie26t.html">Training-Free Multimodal Large Language Model Orchestration</a> <a class="citation-count" data-citation-count="orchestration" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
+            <p class="paper-summary"><strong>Can we combine specialist models without retraining them?</strong> A language model routes requests between specialists that share memory. Users can interrupt the assistant mid-response, and developers can swap individual models independently.</p>
+            <p class="home-authors"><strong>Tianyu Xie</strong>, Yuexiao Ma, Yuhang Wu, Wang Chen, Jiayi Ji, Tat-Seng Chua, Xiawu Zheng, Rongrong Ji</p>
+            <div class="home-links"><a href="https://proceedings.mlr.press/v306/xie26t.html">Proceedings</a><a href="https://arxiv.org/abs/2508.10016">arXiv</a><a href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration">Code</a><button class="cite-button" type="button" data-cite="orchestration">Cite</button></div>
+
+          </div>
+        </article>
+        <article class="home-publication">
+          <a class="publication-image" href="https://arxiv.org/abs/2609.31948"><span class="publication-venue">arXiv 2026</span><img src="/images/research/duplex-mpe.png" alt="Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue overview" loading="lazy" decoding="async"></a>
+          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue</a> <a class="citation-count" data-citation-count="duplex-mpe" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
+            <p class="paper-summary"><strong>What happens when someone else starts talking?</strong> We use continuous audio to test whether an assistant answers, waits or stops speaking at the right moment in a group conversation.</p>
+            <p class="home-authors">Chengqian Ma, Wenhao Feng, Weixuan Jin, Gaole Dai, <strong>Tianyu Xie</strong>, Yuexiao Ma, Zhaolu Kang, Xiangyu Zhao, Xiawu Zheng, Fei Chao</p>
+            <div class="home-links"><a href="https://arxiv.org/abs/2609.31948">Paper</a><a href="https://step-out.github.io/Duplex-MPE-Page/">Project</a><button class="cite-button" type="button" data-cite="duplex-mpe">Cite</button></div>
+
+          </div>
+        </article>
+        </div>
+        <p class="archive"><a href="/publications/">All publications →</a></p>
       </section>
-      <section id="join-us" class="home-section" aria-labelledby="join-us-title">
-        <h2 id="join-us-title">Join Our Group</h2>
-        <p>Our group at Xiamen University, led by Prof. Xiawu Zheng, welcomes students interested in multimodal models and agents, automated machine learning, model compression, and efficient deployment. Visit <a href="https://zhengxiawu.github.io/">Prof. Zheng's homepage</a> to learn about our research, recent work, and group members.</p>
-        <p>To apply, please send your <strong>CV</strong> to <a href="mailto:zhengxiawu@xmu.edu.cn?cc=teery%40xmumac.com%2Cmaqingchuan%40xmumac.com">zhengxiawu@xmu.edu.cn</a> and cc <a href="mailto:teery@xmumac.com">teery@xmumac.com</a> and <a href="mailto:maqingchuan@xmumac.com">maqingchuan@xmumac.com</a>, along with a brief introduction to your research interests and relevant experience.</p>
+      <section class="home-section" aria-labelledby="systems-title">
+        <h2 id="systems-title">Open Source &amp; Systems</h2>
+        <p><strong>SGLang-Omni.</strong> I added support for <a href="https://github.com/sgl-project/sglang-omni/pull/2002">audio embedded in video requests</a> and built a <a href="https://github.com/sgl-project/sglang-omni/pull/1950">reproducible evaluation pipeline</a>. Both changes were merged.</p>
+        <p><strong>vLLM-Omni.</strong> I developed <a href="https://github.com/vllm-project/vllm-omni/pull/7320">evaluation tools for multimodal serving</a> that send requests asynchronously, track metrics and run regression checks. The pull request is under review.</p>
+        <p><strong>Cindy.</strong> I fixed <a href="https://github.com/makecindy/cindy/pull/22510">session recovery</a> for conversations with no saved account when only one shared default account is available. The fix was merged.</p>
+        <a href="/projects/">All projects →</a>
       </section>
       <section id="news" class="home-section" aria-labelledby="news-title">
-        <h2 id="news-title">News</h2>
+        <h2 id="news-title">Recent Updates</h2>
         <ul class="home-news">
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2602.20980">CrystaL</a> was accepted to <strong>ICLR 2027</strong>.</div></li>
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2603.16859">SocialOmni</a> was accepted to <strong>AAAI 2027</strong>.</div></li>
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2607.23265">WaveZip</a> was accepted to <strong>AAAI 2027</strong>.</div></li>
           <li><span class="news-icon" aria-hidden="true">🚀</span><time datetime="2026-11-24">2026.11</time><div>We released <a href="https://www.telos-inc.com/research/introducing-telos-live-1">Telos-Live-1</a>, with <strong>SOTA results on full-duplex interaction benchmarks</strong> reported in the release.</div></li>
+        </ul>
+        <details>
+          <summary>Earlier updates</summary>
+          <ul class="home-news">
           <li><span class="news-icon" aria-hidden="true">📄</span><time datetime="2026-11-23">2026.11</time><div><a href="https://arxiv.org/abs/2611.31201">Embo-Harness</a> is available on arXiv.</div></li>
           <li><span class="news-icon" aria-hidden="true">📄</span><time datetime="2026-11-08">2026.11</time><div><a href="https://arxiv.org/abs/2611.11452">Semantically Aligned KV Cache Compression</a> is available on arXiv.</div></li>
           <li><span class="news-icon" aria-hidden="true">📄</span><time datetime="2026-10-15">2026.10</time><div><a href="https://arxiv.org/abs/2610.22264">SCOPE</a> is available on arXiv.</div></li>
@@ -62,76 +103,30 @@
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-02">2026.02</time><div><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Wavelet-based_Frame_Selection_by_Detecting_Semantic_Boundary_for_Long_Video_CVPR_2026_paper.html">WFS-SB</a> was accepted to <strong>CVPR 2026</strong>.</div></li>
           <li><span class="news-icon" aria-hidden="true">📄</span><time datetime="2026-02-13">2026.02</time><div><a href="https://arxiv.org/abs/2602.12936">MLLMEmbed-ReID</a> is available on arXiv.</div></li>
           <li><span class="news-icon" aria-hidden="true">🎓</span><time datetime="2025-09">2025.09</time><div>Joined Xiamen University's MAC Lab as a master's student.</div></li>
-        </ul>
+          </ul>
+        </details>
       </section>
-      <section id="publications" class="home-section" aria-labelledby="publications-title">
-        <h2 id="publications-title">Selected Publications</h2>
-        <p class="section-note">Full list: <a href="/publications/">publication archive</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></p>
-        <div class="home-publications">
-        <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2508.10016"><span class="publication-venue">ICML 2026</span><img src="/images/research/orchestration.png" alt="Training-Free Multimodal Large Language Model Orchestration overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2508.10016">Training-Free Multimodal Large Language Model Orchestration</a> <a class="citation-count" data-citation-count="orchestration" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="home-authors"><strong>Tianyu Xie</strong>, Yuexiao Ma, Yuhang Wu, Wang Chen, Jiayi Ji, Tat-Seng Chua, Xiawu Zheng, Rongrong Ji</p>
-            <div class="home-links"><a href="https://arxiv.org/abs/2508.10016">Paper</a><a href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration">Code</a><button class="cite-button" type="button" data-cite="orchestration">Cite</button></div>
-            <p class="paper-summary">A language-model controller coordinates modality experts, shared cross-modal memory, and full-duplex streaming interaction without additional integration training.</p>
-          </div>
-        </article>
-        <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2603.16859"><span class="publication-venue">AAAI 2027</span><img src="/images/research/socialomni.png" alt="SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a> <a class="citation-count" data-citation-count="socialomni" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="home-authors"><strong>Tianyu Xie</strong>, Jinfa Huang, Yuexiao Ma, Rongfang Luo, Yan Yang, Qingchuan Ma, Wang Chen, Yuhui Zeng, Yixuan Zou, Zhiqiang Lu, Ruize Fang, Jiebo Luo, Rongrong Ji, Xiawu Zheng</p>
-            <div class="home-links"><a href="https://arxiv.org/abs/2603.16859">Paper</a><a href="/socialomni/">Project</a><a href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a><button class="cite-button" type="button" data-cite="socialomni">Cite</button></div>
-            <p class="paper-summary">An offline benchmark separating speaker identification, turn-entry decisions, and response generation, with 2,000 perception items and 200 interaction-generation items.</p>
-          </div>
-        </article>
-        <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2610.17665"><span class="publication-venue">arXiv 2026</span><img src="/images/research/rotabench.png" alt="RoTA-Bench task examples, rotation actions, and model performance" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2610.17665">RoTA-Bench: Evaluating 3D Spatial Reasoning through Interactive Projection Alignment</a> <a class="citation-count" data-citation-count="scholar-5nxA0vEk-isC" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="home-authors">Qingchuan Ma, Yuexiao Ma, Xiang Meng, Yixuan Zou, <strong>Tianyu Xie</strong>, Wang Chen, Yuhui Zeng, Yuhang Wu, Rongrong Ji, Xiawu Zheng</p>
-            <div class="home-links"><a href="https://arxiv.org/abs/2610.17665">Paper</a><a href="https://github.com/MAC-AutoML/RoTA-Bench">Code</a><a href="https://huggingface.co/datasets/QingchuanMa/RoTA-Bench">Dataset</a><button class="cite-button" type="button" data-cite="scholar-5nxA0vEk-isC">Cite</button></div>
-            <p class="paper-summary">A benchmark of interactive 3D spatial reasoning: models use visual feedback to rotate objects until their projections match target silhouettes, across 674 tasks and a fixed 100-task test set.</p>
-          </div>
-        </article>
-        <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2609.31948"><span class="publication-venue">arXiv 2026</span><img src="/images/research/duplex-mpe.png" alt="Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue</a> <a class="citation-count" data-citation-count="duplex-mpe" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="home-authors">Chengqian Ma, Wenhao Feng, Weixuan Jin, Gaole Dai, <strong>Tianyu Xie</strong>, Yuexiao Ma, Zhaolu Kang, Xiangyu Zhao, Xiawu Zheng, Fei Chao</p>
-            <div class="home-links"><a href="https://arxiv.org/abs/2609.31948">Paper</a><a href="https://step-out.github.io/Duplex-MPE-Page/">Project</a><button class="cite-button" type="button" data-cite="duplex-mpe">Cite</button></div>
-            <p class="paper-summary">Continuous-audio evaluation of when an assistant should answer, stay silent, or stop speaking in multi-party full-duplex dialogue.</p>
-          </div>
-        </article>
-        <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2607.23265"><span class="publication-venue">AAAI 2027</span><img src="/images/research/wavezip.png" alt="WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2607.23265">WaveZip: Wavelet-Driven Space-Time Decoupling for Video Token Condensation</a> <a class="citation-count" data-citation-count="wavezip" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="home-authors">Yuhui Zeng, Wang Chen, Jinfa Huang, <strong>Tianyu Xie</strong>, Yongdong Luo, Jiayi Ji, Xiawu Zheng, Jiebo Luo</p>
-            <div class="home-links"><a href="https://arxiv.org/abs/2607.23265">Paper</a><button class="cite-button" type="button" data-cite="wavezip">Cite</button></div>
-            <p class="paper-summary">Training-free video token compression using wavelets to separate temporal redundancy from spatial detail.</p>
-          </div>
-        </article>
-        <article class="home-publication">
-          <a class="publication-image" href="https://arxiv.org/abs/2603.00512"><span class="publication-venue">CVPR 2026</span><img src="/images/research/wfs-sb.png" alt="Wavelet-based Frame Selection by Detecting Semantic Boundary for Long Video Understanding overview" loading="lazy" decoding="async"></a>
-          <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2603.00512">Wavelet-based Frame Selection by Detecting Semantic Boundary for Long Video Understanding</a> <a class="citation-count" data-citation-count="wfs-sb" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="home-authors">Wang Chen, Yuhui Zeng, Yongdong Luo, <strong>Tianyu Xie</strong>, Luojun Lin, Jiayi Ji, Yan Zhang, Xiawu Zheng</p>
-            <div class="home-links"><a href="https://arxiv.org/abs/2603.00512">Paper</a><a href="https://github.com/MAC-AutoML/WFS-SB">Code</a><button class="cite-button" type="button" data-cite="wfs-sb">Cite</button></div>
-            <p class="paper-summary">Wavelet-based semantic boundaries guide adaptive frame allocation for efficient long-video understanding.</p>
-          </div>
-        </article>
-        </div>
+      <section class="home-section" aria-labelledby="writing-title">
+        <h2 id="writing-title">Technical Writing</h2>
+        <ul>
+          <li><a href="/blog/full-duplex-omni-core-user-experience/">Turn-taking and interruptions in full-duplex AI</a> (Chinese)</li>
+          <li><a href="/blog/dataflow-harness-benchmark-data-flywheel/">Using evaluation feedback to improve training data</a> (Chinese)</li>
+        </ul>
+        <p><a href="/blog/">All research notes →</a></p>
       </section>
       <section id="education" class="home-section" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
-        <ul><li><strong>2025.09 – present</strong>, M.S. student in Artificial Intelligence, Xiamen University (Project 985, Project 211). Advisor: <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a>.</li><li><strong>2021.09 – 2025.06</strong>, B.S. in Data Science and Big Data Technology, Sichuan Agricultural University (Project 211, Double First-Class).</li></ul>
+        <ul><li><strong>2025.09 – present</strong>, M.S. student in Artificial Intelligence, Xiamen University. Advisor: <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a>.</li><li><strong>2021.09 – 2025.06</strong>, B.S. in Data Science and Big Data Technology, Sichuan Agricultural University.</li></ul>
       </section>
       <section id="service" class="home-section" aria-labelledby="service-title">
         <h2 id="service-title">Academic Service</h2>
         <ul><li>Main Conference Reviewer, <a href="https://cvpr.thecvf.com/">CVPR 2027</a>.</li><li>Main Conference Reviewer, <a href="https://iclr.cc/">ICLR 2027</a>.</li><li>Program Committee Member, <a href="https://mmm2027.net/">MultiMedia Modeling (MMM) 2027</a>.</li><li>Main Conference Reviewer, <a href="https://nips.cc/">NeurIPS 2026</a>.</li></ul>
       </section>
-      <section class="home-section" aria-labelledby="systems-title">
-        <h2 id="systems-title">Research Engineering</h2>
-        <p>I have submitted over 4,000 lines of code to <a href="https://github.com/sgl-project/sglang-omni/pulls?q=is%3Apr+author%3Ateeryxie">SGLang-Omni</a> and <a href="https://github.com/vllm-project/vllm-omni/pulls?q=is%3Apr+author%3Ateeryxie">vLLM-Omni</a>. My engineering work covers model integration, evaluation automation, regression testing, and inference optimization.</p>
-        <p>I also contribute to <a href="/projects/#cindy">Cindy</a>, an open-source AI assistant, with work on session recovery and account selection reliability.</p>
-        <p>I work with PyTorch, Megatron-LM, DeepSpeed, and LLaMA-Factory for distributed training, supervised fine-tuning, and reinforcement learning, including multi-GPU training on Slurm clusters.</p>
-      </section>
+      <details id="join-us" class="home-section">
+        <summary>Research opportunities at Xiamen University</summary>
+        <p>Our group at Xiamen University, led by Prof. Xiawu Zheng, welcomes students interested in multimodal models and agents, automated machine learning, model compression, and efficient deployment. Visit <a href="https://zhengxiawu.github.io/">Prof. Zheng's homepage</a> to learn about our research, recent work, and group members.</p>
+        <p>To apply, please send your <strong>CV</strong> to <a href="mailto:zhengxiawu@xmu.edu.cn?cc=teery%40xmumac.com%2Cmaqingchuan%40xmumac.com">zhengxiawu@xmu.edu.cn</a> and cc <a href="mailto:teery@xmumac.com">teery@xmumac.com</a> and <a href="mailto:maqingchuan@xmumac.com">maqingchuan@xmumac.com</a>, along with a brief introduction to your research interests and relevant experience.</p>
+      </details>
       <footer class="footer">© 2026 Tianyu Xie · <a href="/projects/">Projects</a> · <a href="/cv/">CV</a></footer>
     </div>
   </main>

@@ -17,7 +17,7 @@
 
 .home-content { min-width: 0; }
 .home-intro { padding-bottom: 3px; }
-.home-section { margin-top: 22px; }
+.home-section { margin-top: 32px; }
 .home-section h2 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--home-rule); font-size: 23px; line-height: 1.35; }
 .home-section ul { padding-left: 28px; margin: 0; }
 .home-section li { margin: 5px 0; }
@@ -33,10 +33,10 @@
 .publication-venue { display: inline-block; position: relative; z-index: 1; margin-bottom: 5px; padding: 2px 9px; color: var(--home-paper); background: var(--home-venue); font-size: 12px; line-height: 1.5; font-weight: 600; }
 .publication-copy { min-width: 0; }
 .publication-copy h3 { margin: 0 0 9px; font-size: 16px; line-height: 1.5; font-weight: 600; }
-.home-authors { margin-bottom: 9px; line-height: 1.55; }
+.home-authors { margin-bottom: 9px; line-height: 1.55; color: var(--home-muted); font-size: 14px; }
 .home-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 9px; font-weight: 600; }
 .home-links a { white-space: nowrap; }
-.paper-summary { margin: 0; padding-left: 14px; border-left: 2px solid var(--home-rule); font-size: 14px; }
+.paper-summary { margin: 10px 0; padding-left: 14px; border-left: 2px solid var(--home-rule); font-size: 15px; }
 .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--home-rule); color: var(--home-muted); font-size: 13px; }
 .footer a { white-space: nowrap; }
 
@@ -47,4 +47,21 @@
   .publication-image { max-width: 360px; }
   .publication-image img { max-height: 210px; }
   .home-publications { gap: 28px; }
+}
+.home-intro h2 { font-size: clamp(23px, 3vw, 30px); line-height: 1.2; margin: 0 0 8px; }
+.focus { font-size: 18px; color: var(--home-accent); }
+.home-section .contributions { padding-left: 20px; }
+.architecture { display: block; margin: 18px 0 12px; cursor: zoom-in; }
+.architecture img { display: block; width: 100%; height: auto; }
+.home-authors strong { color: var(--home-ink); }
+.archive, details p { margin-top: 12px; }
+summary { cursor: pointer; color: var(--home-accent); font-weight: 600; padding-block: 6px; }
+summary:hover { text-decoration: underline; }
+#join-us { border-top: 1px solid var(--home-rule); padding-top: 12px; overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .profile-links { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
+  .profile-links li { margin: 0; }
+  .profile-links a { font-size: 13px; color: var(--home-accent); }
+  .profile-links li:has(a[href*="openreview"]) { display: none; }
+  .home-links { row-gap: 10px; }
 }

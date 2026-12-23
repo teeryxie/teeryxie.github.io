@@ -55,7 +55,7 @@
     const date = Number.isNaN(updated.getTime()) ? null : updated.toISOString().slice(0, 10);
     document.querySelectorAll("[data-citation-count]").forEach((link) => {
       const citation = citations.papers[link.dataset.citationCount];
-      if (!citation || !Number.isSafeInteger(citation.count) || citation.count < 0) return;
+      if (!citation || !Number.isSafeInteger(citation.count) || citation.count <= 0) return;
       const url = scholarUrl(citation.url);
       if (!url) return;
       link.textContent = String(citation.count);
