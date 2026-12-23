@@ -1,4 +1,4 @@
-@import url('/academic.css?v=20261023-resources');
+@import url('/academic.css?v=20261223-profile');
 /* Hallmark · theme: studied-DNA (source: https://howardli1984.github.io/)
  * pre-emit critique: P5 H5 E4 S5 R5 V4
  * Academic profile column and illustrated publication list; uses the user's own research assets. */
@@ -48,9 +48,9 @@
   .publication-image img { max-height: 210px; }
   .home-publications { gap: 28px; }
 }
+.home-intro a[href="#telos-title"] { white-space: nowrap; }
 .home-intro h2 { font-size: clamp(23px, 3vw, 30px); line-height: 1.2; margin: 0 0 8px; }
 .focus { font-size: 18px; color: var(--home-accent); }
-.home-section .contributions { padding-left: 20px; }
 .architecture { display: block; margin: 18px 0 12px; cursor: zoom-in; }
 .architecture img { display: block; width: 100%; height: auto; }
 .home-authors strong { color: var(--home-ink); }
@@ -59,9 +59,5 @@ summary { cursor: pointer; color: var(--home-accent); font-weight: 600; padding-
 summary:hover { text-decoration: underline; }
 #join-us { border-top: 1px solid var(--home-rule); padding-top: 12px; overflow-wrap: anywhere; }
 @media (max-width: 800px) {
-  .profile-links { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
-  .profile-links li { margin: 0; }
-  .profile-links a { font-size: 13px; color: var(--home-accent); }
-  .profile-links li:has(a[href*="openreview"]) { display: none; }
   .home-links { row-gap: 10px; }
 }

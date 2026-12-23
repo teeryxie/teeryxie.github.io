@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Tianyu Xie</title>
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/site.css?v=20261023-resources">
+  <link rel="stylesheet" href="/site.css?v=20261223-profile">
   <script src="/site-ui.js" defer></script>
 </head>
 <body class="projects-page">
@@ -16,13 +16,13 @@
         <h2 class="name">Tianyu Xie <span lang="zh-CN">谢天宇</span></h2>
         <p class="affiliation">Research at Telos</p><p class="bio">M.S. student in AI<br>Xiamen University · MAC Lab</p>
         <ul class="profile-links">
-          <li><a href="mailto:teery@stu.xmu.edu.cn">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
+          <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
         </ul></section></aside>
     <article class="content">
       <header class="inner-hero">
         <h1 class="page-title">Projects</h1>
-        <p class="lead">Model development, open-source contributions, and research code for omni-modal interaction, AI agents, evaluation, and efficient inference.</p>
+        <p class="lead">I train models for live conversations, build the systems they run on and study how they behave when several people are talking.</p>
       </header>
       <section class="section" aria-labelledby="model-development-title">
         <div class="section-head"><h2 id="model-development-title">Model Development</h2></div>
@@ -31,8 +31,9 @@
           <div class="project-copy">
             <div class="project-kicker">Telos · Released November 2026</div>
             <h2>Telos-Live-1</h2>
-            <p>An omni-modal, full-duplex foundation model for continuous perception, conversation, reasoning, and tool use. The release reports frontier performance across real-time interaction and general intelligence evaluations.</p>
-            <p>I contributed to core model training and data pipelines and built Telos's first native omni-modal, full-duplex harness. This runtime connects live interaction with asynchronous background tasks, so longer-running work can proceed while the model stays engaged with the user.</p>
+            <p><strong>Training.</strong> I was responsible for pre-training Telos-Live-1 and building its data pipelines. I also contributed to post-training. I organized conversations and tool calls on a shared timeline so training examples only include results available at the moment of each reply.</p>
+            <p><strong>Interaction.</strong> I built Telos’s first native omni-modal, full-duplex runtime. It runs tools asynchronously so a user can interrupt, ask a follow-up question or revise a request while a task is still running.</p>
+            <p><strong>Results at release.</strong> On FDB-v1.5, Telos-Live-1 scored 75.0 on ignoring irrelevant interruptions, 21 points above GPT-Live-1. On false responses to background audio, where lower is better, the scores were 2.0 and 28.0, respectively.</p>
             <div class="actions"><a class="action" href="https://www.telos-inc.com/research/introducing-telos-live-1">Release &amp; benchmarks</a><a class="action" href="https://www.telos-inc.com/">Telos</a></div>
           </div>
         </article>
@@ -40,26 +41,14 @@
       <section class="section" aria-labelledby="contributions-title">
         <div class="section-head"><h2 id="contributions-title">Open-source Contributions</h2></div>
         <div class="project-showcase">
-        <article class="project-entry" id="cindy">
-          <a class="project-media" href="https://github.com/makecindy/cindy"><img src="/images/projects/cindy.webp" width="2400" height="904" alt="Cindy official project banner" loading="lazy" decoding="async"></a>
-          <div class="project-copy">
-            <div class="project-kicker">AI Agents · Contributor</div>
-            <h2>Cindy</h2>
-            <p>An open-source AI assistant that coordinates models, tools, and agents across computers and phones.</p>
-            <p>I contribute to reliable session recovery and account selection, helping existing conversations resume with the correct active login. The work includes regression coverage for ambiguous account configurations.</p>
-            <dl class="project-facts"><div><dt>Status</dt><dd>Merged contribution</dd></div></dl>
-            <div class="actions"><a class="action" href="https://github.com/makecindy/cindy">Upstream repository</a><a class="action" href="https://github.com/makecindy/cindy/pulls?q=is%3Apr+author%3Ateeryxie">My pull requests</a><a class="action" href="https://github.com/makecindy/cindy/pull/22510">Merged PR</a><a class="action" href="https://cindy.app">Website</a></div>
-          </div>
-        </article>
-
         <article class="project-entry">
           <a class="project-media" href="https://github.com/sgl-project/sglang-omni"><img width="680" height="216" src="/images/logos/sglang-omni.svg" alt="SGLang-Omni logo"></a>
           <div class="project-copy">
             <div class="project-kicker">Inference Infrastructure · Contributor</div>
             <h2>SGLang-Omni</h2>
-            <p>I contribute audio-visual input handling and evaluation infrastructure. My work covers media preprocessing, mixed-modality input alignment, streaming error handling, and reproducible benchmark execution.</p>
-            <dl class="project-facts"><div><dt>Status</dt><dd>Merged contributions and ongoing development.</dd></div></dl>
-            <div class="actions"><a class="action" href="https://github.com/sgl-project/sglang-omni">Upstream repository</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pulls?q=is%3Apr+author%3Ateeryxie">My pull requests</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/2002">Video audio #2002</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/1950">Evaluation #1950</a><a class="action" href="https://sgl-project.github.io/sglang-omni/">Documentation</a></div>
+            <p>I added support for video soundtracks in Qwen3-Omni. When a request mixes videos with separate audio clips, I match each track to the corresponding input token. I tested the ordering with two recordings reading out different numbers.</p>
+            <p>I also built an evaluation pipeline that caches clips up to each decision point. It counts failed requests in the denominator so service errors cannot inflate accuracy. Replaying 399 saved judge responses reproduced every original score.</p>
+            <div class="actions"><a class="action" href="https://github.com/sgl-project/sglang-omni">Upstream repository</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pulls?q=is%3Apr+author%3Ateeryxie">My pull requests</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/2002">Audio alignment</a><a class="action" href="https://github.com/sgl-project/sglang-omni/pull/1950">Benchmark pipeline</a><a class="action" href="https://sgl-project.github.io/sglang-omni/">Documentation</a></div>
           </div>
         </article>
 
@@ -68,9 +57,19 @@
           <div class="project-copy">
             <div class="project-kicker">Inference Infrastructure · Contributor</div>
             <h2>vLLM-Omni</h2>
-            <p>I develop evaluation tooling for omni-modal model serving, including multimodal request construction, asynchronous execution, metric accounting, and automated regression tests. The work also covers reproducible run records and continuous integration.</p>
-            <dl class="project-facts"><div><dt>Status</dt><dd>Upstream contribution under review.</dd></div></dl>
-            <div class="actions"><a class="action" href="https://github.com/vllm-project/vllm-omni">Upstream repository</a><a class="action" href="https://github.com/vllm-project/vllm-omni/pull/7320">Evaluation #7320</a><a class="action" href="https://vllm-omni.readthedocs.io/en/latest/">Documentation</a></div>
+            <p>I built an asynchronous client that clips audio and video at the same timestamp and sends them through the standard chat API. It records model outputs, request errors and judge scores separately.</p>
+            <p>I added nightly GPU checks that replay a small set of examples and save failing requests for diagnosis. A mock server lets me check media processing and scoring independently of model inference.</p>
+            <div class="actions"><a class="action" href="https://github.com/vllm-project/vllm-omni">Upstream repository</a><a class="action" href="https://github.com/vllm-project/vllm-omni/pull/7320">Evaluation client</a><a class="action" href="https://vllm-omni.readthedocs.io/en/latest/">Documentation</a></div>
+          </div>
+        </article>
+
+        <article class="project-entry" id="cindy">
+          <a class="project-media" href="https://github.com/makecindy/cindy"><img src="/images/projects/cindy.webp" width="2400" height="904" alt="Cindy official project banner" loading="lazy" decoding="async"></a>
+          <div class="project-copy">
+            <div class="project-kicker">AI Agents · Contributor</div>
+            <h2>Cindy</h2>
+            <p>Some older conversations had no saved account, so reopening them failed. I added a fallback that selects a shared default account only when there is exactly one candidate. I added regression tests for the ambiguous cases.</p>
+            <div class="actions"><a class="action" href="https://github.com/makecindy/cindy">Upstream repository</a><a class="action" href="https://github.com/makecindy/cindy/pulls?q=is%3Apr+author%3Ateeryxie">My pull requests</a><a class="action" href="https://github.com/makecindy/cindy/pull/22510">Session recovery</a><a class="action" href="https://cindy.app">Website</a></div>
           </div>
         </article>
         </div>
@@ -82,10 +81,10 @@
           <a class="project-media" href="/images/research/orchestration.png" data-lightbox data-caption="Training-Free Orchestration framework"><img width="2367" height="1191" loading="lazy" decoding="async" src="/images/research/orchestration.png" alt="Training-Free Orchestration framework"></a>
           <div class="project-copy">
             <div class="project-kicker">Multimodal Systems · ICML 2026</div>
-            <h2>Training-Free Multimodal LLM Orchestration</h2>
-            <p class="project-problem">How can an interactive omni-modal assistant coordinate heterogeneous expert models without retraining a monolithic model?</p>
-            <p>A large language model (LLM) controller schedules vision and audio experts without additional integration training. Shared cross-modal memory supports context reuse, while the interaction layer supports simultaneous listening and response generation, including interruptions.</p>
-            <dl class="project-facts"><div><dt>Role</dt><dd>First author; scheduling, full-duplex speech interaction, and cross-modal memory</dd></div><div><dt>Status</dt><dd>Paper, code, and research note available</dd></div></dl>
+            <h2>Training-Free Multimodal Large Language Model Orchestration</h2>
+            <p>I designed a language model controller that selects vision and audio specialists and reuses their observations across turns. The assistant can handle spoken interruptions without having to process the same video again.</p>
+            <p>Replacing the vision and reasoning models raised Video-MME accuracy from 65.58% to 72.31% with the controller, speech recognition and frame sampling held fixed.</p>
+            <dl class="project-facts"><div><dt>Role</dt><dd>First author</dd></div><div><dt>Memory</dt><dd>In a three-turn Video-MME experiment, cache hit rates reached 96.20% in turn two and 88.30% in turn three.</dd></div></dl>
             <div class="actions"><a class="action" href="https://proceedings.mlr.press/v306/xie26t.html">Proceedings</a><a class="action" href="https://arxiv.org/abs/2508.10016">arXiv</a><a class="action" href="https://openreview.net/forum?id=V2fTGbSD7Q">OpenReview</a><a class="action" href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration">Code</a><a class="action" href="/blog/training-free-orchestration/">Research note</a></div>
             <div class="tag-row"><span class="tag">Orchestration</span><span class="tag">Omni-modal</span><span class="tag">Streaming</span></div>
           </div>
@@ -96,9 +95,10 @@
           <div class="project-copy">
             <div class="project-kicker">Benchmark · AAAI 2027</div>
             <h2>SocialOmni</h2>
-            <p class="project-problem">Existing omni-model benchmarks underrepresent time-sensitive audio-visual social interaction.</p>
-            <p>Query-time-bounded audio-visual evidence supports separate evaluation of speaker identification, turn-entry decisions, and response generation. The current release includes 2,000 perception items, 200 interaction-generation items, and results for 11 omni models.</p>
-            <dl class="project-facts"><div><dt>Role</dt><dd>First author</dd></div><div><dt>Status</dt><dd>AAAI 2027; code and dataset available</dd></div></dl>
+            <p class="project-problem">Can an assistant tell who is speaking and whether to join in?</p>
+            <p>I designed three tasks covering speaker identification, the decision to speak and response generation. We cut the audio and video at the decision point so the model cannot hear what happens next.</p>
+            <p>Across 11 systems, the GPT-4o pipeline gave the highest-quality replies when it spoke, but missed nearly seven in ten opportunities. Accounting for missed turns put VITA-1.5 first, with 88.28% coverage.</p>
+            <dl class="project-facts"><div><dt>Role</dt><dd>First author</dd></div><div><dt>Dataset</dt><dd>2,000 perception items and 200 interaction examples</dd></div></dl>
             <div class="actions"><a class="action" href="https://arxiv.org/abs/2603.16859">arXiv</a><a class="action" href="https://mac-automl.github.io/SocialOmni/">Leaderboard</a><a class="action" href="https://mac-automl.github.io/SocialOmni/#examples">Examples</a><a class="action" href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a class="action" href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a><a class="action" href="/blog/socialomni/">Research note</a></div>
             <p>Performance varies across perception, turn entry, and response generation. This offline protocol does not measure persistent streaming state or wall-clock latency.</p>
             <div class="tag-row"><span class="tag">Social Interaction</span><span class="tag">Audio-Visual</span><span class="tag">Evaluation</span></div>
@@ -161,7 +161,7 @@
         </article>
           <article class="project-entry">
           <a class="project-media" href="/images/research/duplex-mpe.png" data-lightbox data-caption="Duplex-MPE benchmark overview"><img src="/images/research/duplex-mpe.png" width="2033" height="1017" alt="Duplex-MPE benchmark overview" loading="lazy" decoding="async"></a>
-          <div class="project-copy"><div class="project-kicker">arXiv 2026 · Co-author</div><h2><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE</a></h2><p>Multi-party full-duplex dialogue evaluation. The project page provides audio examples, results, and benchmark construction details.</p><div class="actions"><a class="action" href="https://step-out.github.io/Duplex-MPE-Page/">Project</a><a class="action" href="https://arxiv.org/abs/2609.31948">Paper</a></div></div>
+          <div class="project-copy"><div class="project-kicker">arXiv 2026 · Co-author</div><h2><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE</a></h2><p>I helped build 2,000 multi-party scenarios with paired direct and indirect requests. We use continuous audio to measure whether assistants respond when addressed, stay quiet during side conversations and stop when someone else has already answered.</p><div class="actions"><a class="action" href="https://step-out.github.io/Duplex-MPE-Page/">Project</a><a class="action" href="https://arxiv.org/abs/2609.31948">Paper</a></div></div>
         </article>
         </div>
       </section>

@@ -53,7 +53,11 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); font-style: normal; line
   .name { font-size: 19px; margin: 2px 0 5px; grid-column: 2; }
   .name span { display: inline; margin-left: 6px; font-size: 13px; }
   .affiliation { grid-column: 2; margin: 0; font-size: 13px; }
-  .bio, .profile-links { display: none; }
+  .bio { display: none; }
+  .profile-links { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
+  .profile-links li { margin: 0; }
+  .profile-links a { font-size: 13px; color: var(--color-accent); }
+  .profile-links li:has(a[href*="openreview"]) { display: none; }
 }
 @media (max-width: 540px) { :root { --header-height: 84px; } .nav { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; padding-inline: 16px; gap: 0 12px; font-size: 13px; } .shell, .home-shell { padding-inline: 16px; gap: 20px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

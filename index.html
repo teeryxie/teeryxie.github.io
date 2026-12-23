@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tianyu Xie — Real-Time Multimodal AI</title>
-  <meta name="description" content="Tianyu Xie works on real-time multimodal AI at Telos and Xiamen University, from training full-duplex models to evaluating when they should speak.">
+  <meta name="description" content="Tianyu Xie works on full-duplex multimodal AI at Telos and Xiamen University. His work includes Telos-Live-1, SocialOmni and training-free model orchestration.">
   <link rel="icon" href="/images/profile.png">
-  <link rel="stylesheet" href="/home-academic.css?v=20261223-research">
+  <link rel="stylesheet" href="/home-academic.css?v=20261223-profile">
   <script src="/publication-citations.js?v=20261223-counts" defer></script>
 </head>
 <body class="home-page">
@@ -19,23 +19,18 @@
         <ul class="profile-links">
           <li><a href="mailto:teery@xmumac.com">Email</a></li><li><a href="https://github.com/teeryxie">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=_vZWAnkAAAAJ">Google Scholar</a></li><li><a href="https://openreview.net/profile?id=~Tianyu_Xie2">OpenReview</a></li>
-          <li><a href="/cv/Tianyu-Xie.pdf" download>CV (PDF)</a></li>
         </ul></section></aside>
     <div class="home-content">
       <section id="about-me" class="home-intro" aria-label="About me">
         <h2>Real-Time Multimodal Intelligence</h2>
-        <p class="focus">I build AI that knows when to listen, when to speak, and when to act.</p>
-        <p>At <a href="https://www.telos-inc.com/">Telos</a>, I work on pre-training and post-training for omni-modal, full-duplex models. I study how an assistant can follow a conversation, recognize an interruption and keep working on a task while talking with you.</p>
-        <p>I’m pursuing an M.S. in Artificial Intelligence at Xiamen University, advised by <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a> in the MAC Lab. My first-author papers explore <a href="https://proceedings.mlr.press/v306/xie26t.html">model orchestration</a> (ICML 2026) and <a href="https://mac-automl.github.io/SocialOmni/">when to join a conversation</a> (AAAI 2027).</p>
+        <p class="focus">I train models that keep listening while they speak.</p>
+        <p>At <a href="https://www.telos-inc.com/">Telos</a>, I was responsible for <strong>pre-training</strong> <a href="#telos-title">Telos-Live-1</a> and building its <strong>data pipelines</strong>. I also work on post-training, with a focus on how models handle interruptions and follow-up questions.</p>
+        <p>I’m an M.S. student in Artificial Intelligence at Xiamen University, advised by <a href="https://zhengxiawu.github.io/">Prof. Xiawu Zheng</a> in the MAC Lab. My first-author work explores how to <a href="https://proceedings.mlr.press/v306/xie26t.html">coordinate vision and audio models</a> (ICML 2026) and how to tell <a href="https://mac-automl.github.io/SocialOmni/">when an assistant should join a conversation</a> (AAAI 2027).</p>
       </section>
       <section class="home-section" aria-labelledby="telos-title">
         <h2 id="telos-title">Featured Work · Telos-Live-1</h2>
-        <p>Telos-Live-1 can follow live audio and video while speaking. I worked on three parts of the system.</p>
-        <ul class="contributions">
-          <li><strong>Model training.</strong> I contributed to pre-training and post-training for full-duplex interaction.</li>
-          <li><strong>Data pipelines.</strong> I helped build the pipelines that prepare multimodal conversations for training.</li>
-          <li><strong>Interaction runtime.</strong> I built the team’s first native omni-modal, full-duplex runtime. It keeps the conversation going while longer tasks run in the background.</li>
-        </ul>
+        <p>I built Telos’s first native <strong>omni-modal, full-duplex runtime</strong>. It lets the model process live audio and video while speaking. Tool calls run in the background, so you can interrupt a search, ask a follow-up question or change your request before the results come back.</p>
+        <p>In the FDB-v1.5 test of how well models ignore irrelevant interruptions, Telos-Live-1 scored <strong>75.0</strong>, compared with <strong>54.0</strong> for GPT-Live-1.</p>
         <a class="architecture" href="/images/research/telos-live-1.svg"><img src="/images/research/telos-live-1.svg" width="1944" height="802" alt="Telos-Live-1 streaming architecture. Open the full-size diagram."></a>
         <div class="home-links"><a href="https://www.telos-inc.com/research/introducing-telos-live-1">Model release</a><a href="/projects/#telos-live-1">Benchmarks &amp; contributions</a><a href="/images/research/telos-live-1.svg">Full-size diagram</a></div>
       </section>
@@ -45,7 +40,7 @@
         <article class="home-publication">
           <a class="publication-image" href="https://arxiv.org/abs/2603.16859"><span class="publication-venue">AAAI 2027 · First author</span><img src="/images/research/socialomni.png" alt="SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models overview" loading="lazy" decoding="async"></a>
           <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2603.16859">SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models</a> <a class="citation-count" data-citation-count="socialomni" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="paper-summary"><strong>When should an assistant join a conversation?</strong> Across 2,200 audio-visual examples and 11 models, we found that recognizing the speaker does not guarantee knowing when to speak or how to respond.</p>
+            <p class="paper-summary"><strong>How often does a good assistant miss its cue?</strong> In our evaluation of 11 systems, the GPT-4o pipeline gave the highest-rated replies but responded to only 30.47% of the prompts that called for an answer. VITA-1.5 covered 88.28% and ranked first after we accounted for missed turns.</p>
             <p class="home-authors"><strong>Tianyu Xie</strong>, Jinfa Huang, Yuexiao Ma, Rongfang Luo, Yan Yang, Wang Chen, Yuhui Zeng, Yixuan Zou, Qingchuan Ma, Zhiqiang Lu, Ruize Fang, Jiebo Luo, Xiawu Zheng</p>
             <div class="home-links"><a href="https://arxiv.org/abs/2603.16859">Paper</a><a href="https://mac-automl.github.io/SocialOmni/">Leaderboard</a><a href="https://mac-automl.github.io/SocialOmni/#examples">Examples</a><a href="https://github.com/MAC-AutoML/SocialOmni">Code</a><a href="https://huggingface.co/datasets/alexisty/SocialOmni">Dataset</a><button class="cite-button" type="button" data-cite="socialomni">Cite</button></div>
 
@@ -54,7 +49,7 @@
         <article class="home-publication">
           <a class="publication-image" href="https://proceedings.mlr.press/v306/xie26t.html"><span class="publication-venue">ICML 2026 · First author</span><img src="/images/research/orchestration.png" alt="Training-Free Multimodal Large Language Model Orchestration overview" loading="lazy" decoding="async"></a>
           <div class="publication-copy"><h3><a href="https://proceedings.mlr.press/v306/xie26t.html">Training-Free Multimodal Large Language Model Orchestration</a> <a class="citation-count" data-citation-count="orchestration" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="paper-summary"><strong>Can we combine specialist models without retraining them?</strong> A language model routes requests between specialists that share memory. Users can interrupt the assistant mid-response, and developers can swap individual models independently.</p>
+            <p class="paper-summary"><strong>Can we upgrade an assistant without retraining its controller?</strong> We kept the controller fixed and swapped the vision and reasoning models. Video-MME accuracy rose from 65.58% to 72.31%.</p>
             <p class="home-authors"><strong>Tianyu Xie</strong>, Yuexiao Ma, Yuhang Wu, Wang Chen, Jiayi Ji, Tat-Seng Chua, Xiawu Zheng, Rongrong Ji</p>
             <div class="home-links"><a href="https://proceedings.mlr.press/v306/xie26t.html">Proceedings</a><a href="https://arxiv.org/abs/2508.10016">arXiv</a><a href="https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration">Code</a><button class="cite-button" type="button" data-cite="orchestration">Cite</button></div>
 
@@ -63,7 +58,7 @@
         <article class="home-publication">
           <a class="publication-image" href="https://arxiv.org/abs/2609.31948"><span class="publication-venue">arXiv 2026</span><img src="/images/research/duplex-mpe.png" alt="Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue overview" loading="lazy" decoding="async"></a>
           <div class="publication-copy"><h3><a href="https://arxiv.org/abs/2609.31948">Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue</a> <a class="citation-count" data-citation-count="duplex-mpe" href="https://scholar.google.com/citations?user=_vZWAnkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden></a></h3>
-            <p class="paper-summary"><strong>What happens when someone else starts talking?</strong> We use continuous audio to test whether an assistant answers, waits or stops speaking at the right moment in a group conversation.</p>
+            <p class="paper-summary"><strong>Who was that question for?</strong> We paired direct and indirect requests in 2,000 group conversations. Across eight open-weight speech systems, we found no statistically significant change in response rates when speakers explicitly addressed the assistant.</p>
             <p class="home-authors">Chengqian Ma, Wenhao Feng, Weixuan Jin, Gaole Dai, <strong>Tianyu Xie</strong>, Yuexiao Ma, Zhaolu Kang, Xiangyu Zhao, Xiawu Zheng, Fei Chao</p>
             <div class="home-links"><a href="https://arxiv.org/abs/2609.31948">Paper</a><a href="https://step-out.github.io/Duplex-MPE-Page/">Project</a><button class="cite-button" type="button" data-cite="duplex-mpe">Cite</button></div>
 
@@ -74,9 +69,9 @@
       </section>
       <section class="home-section" aria-labelledby="systems-title">
         <h2 id="systems-title">Open Source &amp; Systems</h2>
-        <p><strong>SGLang-Omni.</strong> I added support for <a href="https://github.com/sgl-project/sglang-omni/pull/2002">audio embedded in video requests</a> and built a <a href="https://github.com/sgl-project/sglang-omni/pull/1950">reproducible evaluation pipeline</a>. Both changes were merged.</p>
-        <p><strong>vLLM-Omni.</strong> I developed <a href="https://github.com/vllm-project/vllm-omni/pull/7320">evaluation tools for multimodal serving</a> that send requests asynchronously, track metrics and run regression checks. The pull request is under review.</p>
-        <p><strong>Cindy.</strong> I fixed <a href="https://github.com/makecindy/cindy/pull/22510">session recovery</a> for conversations with no saved account when only one shared default account is available. The fix was merged.</p>
+        <p><strong>SGLang-Omni.</strong> I fixed <a href="https://github.com/sgl-project/sglang-omni/pull/2002">audio alignment in Qwen3-Omni</a> for requests that mix video soundtracks with separate audio clips. I built an <a href="https://github.com/sgl-project/sglang-omni/pull/1950">evaluation pipeline</a> that reuses the same clips across models.</p>
+        <p><strong>vLLM-Omni.</strong> I built an <a href="https://github.com/vllm-project/vllm-omni/pull/7320">asynchronous evaluation client</a> that records failed requests separately from model answers so regressions can be traced back to individual examples.</p>
+        <p><strong>Cindy.</strong> I fixed <a href="https://github.com/makecindy/cindy/pull/22510">session recovery</a> for older conversations that had no saved account, without guessing between multiple accounts.</p>
         <a href="/projects/">All projects →</a>
       </section>
       <section id="news" class="home-section" aria-labelledby="news-title">
@@ -85,7 +80,7 @@
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2602.20980">CrystaL</a> was accepted to <strong>ICLR 2027</strong>.</div></li>
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2603.16859">SocialOmni</a> was accepted to <strong>AAAI 2027</strong>.</div></li>
           <li><span class="news-icon" aria-hidden="true">🎉</span><time datetime="2026-12">2026.12</time><div><a href="https://arxiv.org/abs/2607.23265">WaveZip</a> was accepted to <strong>AAAI 2027</strong>.</div></li>
-          <li><span class="news-icon" aria-hidden="true">🚀</span><time datetime="2026-11-24">2026.11</time><div>We released <a href="https://www.telos-inc.com/research/introducing-telos-live-1">Telos-Live-1</a>, with <strong>SOTA results on full-duplex interaction benchmarks</strong> reported in the release.</div></li>
+          <li><span class="news-icon" aria-hidden="true">🚀</span><time datetime="2026-11-24">2026.11</time><div>We released <a href="https://www.telos-inc.com/research/introducing-telos-live-1">Telos-Live-1</a>, which achieved <strong>state-of-the-art results on full-duplex interaction benchmarks</strong>.</div></li>
         </ul>
         <details>
           <summary>Earlier updates</summary>
