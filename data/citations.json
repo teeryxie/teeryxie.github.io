@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-20T20:06:41+00:00",
+  "updatedAt": "2026-12-27T20:41:19+00:00",
   "profileUrl": "https://scholar.google.com/citations?user=_vZWAnkAAAAJ&hl=en&pagesize=100",
   "papers": {
     "duplex-mpe": {
-      "count": 3,
+      "count": 4,
       "url": "https://scholar.google.com/scholar?cites=11637860186328316760"
     },
     "misalignment": {
@@ -43,11 +43,11 @@
       "url": "https://scholar.google.com/scholar?cites=14606069435682749565"
     },
     "wfs-sb": {
-      "count": 28,
+      "count": 30,
       "url": "https://scholar.google.com/scholar?cites=13524737643043981109"
     },
     "event-anchored": {
-      "count": 14,
+      "count": 16,
       "url": "https://scholar.google.com/scholar?cites=10709395015111702978"
     },
     "crystal": {
@@ -79,15 +79,15 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&user=_vZWAnkAAAAJ&citation_for_view=_vZWAnkAAAAJ:5nxA0vEk-isC"
     },
     "scholar-8k81kl-MbHgC": {
-      "count": 0,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&user=_vZWAnkAAAAJ&citation_for_view=_vZWAnkAAAAJ:8k81kl-MbHgC"
+      "count": 1,
+      "url": "https://scholar.google.com/scholar?cites=10382643183863237221"
     },
     "scholar-MXK_kJrjxJIC": {
       "count": 0,
       "url": "https://scholar.google.com/citations?view_op=view_citation&user=_vZWAnkAAAAJ&citation_for_view=_vZWAnkAAAAJ:MXK_kJrjxJIC"
     },
     "scholar-3fE2CSJIrl8C": {
-      "count": 2,
+      "count": 7,
       "url": "https://scholar.google.com/scholar?cites=3528607917083922816"
     }
   }
