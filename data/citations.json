@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T20:41:19+00:00",
+  "updatedAt": "2026-12-30T05:56:50+00:00",
   "profileUrl": "https://scholar.google.com/citations?user=_vZWAnkAAAAJ&hl=en&pagesize=100",
   "papers": {
     "duplex-mpe": {
@@ -30,6 +30,10 @@
       "count": 2,
       "url": "https://scholar.google.com/scholar?cites=2137183387274657871"
     },
+    "divide-verify-conquer": {
+      "count": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&user=_vZWAnkAAAAJ&citation_for_view=_vZWAnkAAAAJ:kNdYIx-mwKoC"
+    },
     "event-anchored-submission": {
       "count": 0,
       "url": "https://scholar.google.com/citations?view_op=view_citation&user=_vZWAnkAAAAJ&citation_for_view=_vZWAnkAAAAJ:Tyk-4Ss8FVUC"
@@ -39,7 +43,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&user=_vZWAnkAAAAJ&citation_for_view=_vZWAnkAAAAJ:roLk4NBRz8UC"
     },
     "socialomni": {
-      "count": 13,
+      "count": 14,
       "url": "https://scholar.google.com/scholar?cites=14606069435682749565"
     },
     "wfs-sb": {

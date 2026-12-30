@@ -53,6 +53,13 @@
       "bibtex": "@inproceedings{ma2026a2rbench,\n  title = {{A2RBench: An Automatic Paradigm for Formally Verifiable Abstract Reasoning Benchmark Generation}},\n  author = {Qingchuan Ma and Yuexiao Ma and Yongkang Xie and Tianyu Xie and Xiawu Zheng and Rongrong Ji},\n  year = {2026},\n  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},\n  series = {Proceedings of Machine Learning Research},\n  volume = {306},\n  pages = {84739--84765},\n  publisher = {PMLR},\n  url = {https://proceedings.mlr.press/v306/ma26y.html}\n}"
     },
     {
+      "id": "divide-verify-conquer",
+      "title": "Divide, Verify, and Conquer: Verification-Guided DAG Reasoning for Large Language Models",
+      "scholarId": "_vZWAnkAAAAJ:kNdYIx-mwKoC",
+      "sourceUrl": "https://doi.org/10.1109/IJCNN69854.2026.11729809",
+      "bibtex": "@inproceedings{jiang2026divide,\n  title = {{Divide, Verify, and Conquer: Verification-Guided DAG Reasoning for Large Language Models}},\n  author = {Yigeng Jiang and Tingjun Su and Tong Wu and Shumeng Zhang and Yanxu Zhao and Zhaohong Huang and Tianyu Xie and Yuhang Wu and Yisheng Lin and Yuze Liu and Fei Chao and Xiawu Zheng},\n  booktitle = {2026 International Joint Conference on Neural Networks (IJCNN)},\n  year = {2026},\n  pages = {1--8},\n  publisher = {IEEE},\n  doi = {10.1109/IJCNN69854.2026.11729809},\n  url = {https://doi.org/10.1109/IJCNN69854.2026.11729809}\n}"
+    },
+    {
       "id": "correct-while-verifying",
       "title": "Correct While Verifying: Intermediate Target Predictions for Speculative Draft Correction",
       "scholarId": null,
